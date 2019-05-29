@@ -1,6 +1,6 @@
 Welcome to the cennznet wiki!
 
 Repo relationships:
-`cennznet/cennznet` depends on `cennznet/plug-blockchain`
-`cennznet/plug-blockchain` is fork of `paritytech/substrate`
-`cennznet/substrate` is also a fork of `paritytech/substrate` but its purpose is submit PRs to upstream. No project in `cennznet` depends on it directly.
+- `cennznet/cennznet` depends on `cennznet/plug-blockchain`
+- `cennznet/plug-blockchain` is fork of `paritytech/substrate`
+- `cennznet/substrate` is also a fork of `paritytech/substrate` but its purpose is submit PRs to upstream. No project in `cennznet` depends on it directly.
