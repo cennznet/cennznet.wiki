@@ -31,8 +31,12 @@
     - Use cennznet-ui Toolbox, RPC calls, chain.getRuntimeVersion(latest block hash) to verify the runtime is expected
     - Remove `--no-grandpa` flag to all validator modes and restart them one by one
       - This should resume block finalization
-    - TODO: what to do when thing goes south
-
+    - *If the chain is bricked due to upgrade*
+      - Restore all validators with backup before upgrade
+      - Ensure the upgrade transaction won't be processed
+        - This can be done by use [`author_removeExtrinsic`](https://github.com/paritytech/substrate/pull/2732) to ban the upgrade transaction 
+        - Or run all the validators in an isolated network (ensures other nodes won't relay the upgrade transaction)
+        - Then make a different harmless transaction with sudo account to bump the nonce, hence make the upgrade transaction invalid
 - Deploy new testnet (FOR BREAKING CHANGE ONLY)
   - Deploy Kauri:
     - Generate a new genesis file for Kauri: `./scripts/upgrade-genesis.sh kauri`
