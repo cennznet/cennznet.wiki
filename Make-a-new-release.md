@@ -2,13 +2,14 @@
   - Ensure changelog.md is up to date
   - Bump Cargo.toml and runtime/Cargo.toml to remove beta part
   - Generate a new genesis file for local: `./scripts/upgrade-genesis.sh local`
-  - Perform deploy Kauri tasks if needed
-  - Tag master
+  - Ensure the changes are PR and merged to master
+  - Perform deploy new Kauri network tasks if needed
+  - Tag master as new release
   - Prepare for next release
     - Bump `spec_version` and `impl_version` in runtime/src/lib.rs
     - Bump Cargo.toml and runtime/Cargo.toml
     - Ensure there is new version entry in changelog.md
-    - Ensure all changes are committed
+    - Ensure all changes are PR and merged to master
 - Perform Runtime Upgrade
   - Kauri
     - Ensure wasm file is updated
@@ -40,9 +41,9 @@
 - Deploy new testnet (FOR BREAKING CHANGE ONLY)
   - Deploy Kauri:
     - Generate a new genesis file for Kauri: `./scripts/upgrade-genesis.sh kauri`
-    - Commit genesis file
+    - Ensure the changes are PR and merged to master
     - Deploy the change by reseting Kuari nodes and redeploy them
-      - Ask Bryan or Cameron if you don't know how to do this
+      - Cameron to provide reset script
   - Deploy Rimu:
     - Checkout `stable` branch
     - Cherry-pick the changes
