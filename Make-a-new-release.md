@@ -24,6 +24,8 @@
     - Ensure wasm file is rebuilt and updated
     - Ensure all changes are committed
     - Backup a fully synced validator node
+    - Perform sudo staking.setValidatorCount to reduce validator count to 7 (the number of our validators). This ensures we have control of all the validators.
+    - Wait for the new Era so that all other validators are moved to next-up pool.
     - Add `--no-grandpa` flag to all validator nodes and restart them one by one
       - This will stop block finalization
     - Load Rimu sudo key in cennzent-ui
@@ -32,6 +34,7 @@
     - Use cennznet-ui Toolbox, RPC calls, chain.getRuntimeVersion(latest block hash) to verify the runtime is expected
     - Remove `--no-grandpa` flag to all validator modes and restart them one by one
       - This should resume block finalization
+    - Perform sudo staking.setValidatorCount to set validator count back to original number
     - *If the chain is bricked due to upgrade*
       - Restore all validators with backup before upgrade
       - Ensure the upgrade transaction won't be processed
