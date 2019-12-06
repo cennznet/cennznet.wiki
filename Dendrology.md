@@ -8,4 +8,10 @@ A list of branches and their purposes
 
 - `master` Legacy development branch, will be updated as working release commits only ✂️
 
+- `master-hotfix` Hotfix branch on top of [dba02695](https://github.com/cennznet/cennznet/commits/dba02695) ✂️
+
+- `rimu` Production (Rimu) branch frozen at [dba02695](https://github.com/cennznet/cennznet/commits/dba02695), dependencies point to [plug-blockchain/rimu](https://github.com/cennznet/plug-blockchain/tree/rimu)
+
+- `rimu-local` Same as above but uses local dependencies of plug-blockchain, created to support local testing and debugging of plug-blockchain
+
 - `backports/doughnut-verification` Full doughnut verification support back ported into CENNZnet master (i.e. compatible with Rimu) ✂️
