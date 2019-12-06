@@ -16,7 +16,9 @@ A list of branches and their purposes
 
 - `stable-hotfix` Legacy hotfix branch on top of stable branch ✂️
 
-- `rimu` Production (Rimu) branch frozen at [dba02695](https://github.com/cennznet/cennznet/commits/dba02695), dependencies point to [cennznet/plug-blockchain/rimu](https://github.com/cennznet/plug-blockchain/tree/rimu)
+- `rimu` Production (Rimu) branch frozen at [dba02695](https://github.com/cennznet/cennznet/commits/dba02695), dependencies point to [cennznet/plug/rimu](https://github.com/cennznet/plug-blockchain/tree/rimu)
+
+  + Note: [cennznet/plug/rimu](https://github.com/cennznet/plug-blockchain/tree/rimu) has 2 commits on top of [184369ae](https://github.com/cennznet/plug-blockchain/commits/184369ae) to resolve minor compile errors
 
 - `rimu-local` Same as above but uses local dependencies of plug-blockchain, created to support local testing and debugging of plug-blockchain
 
