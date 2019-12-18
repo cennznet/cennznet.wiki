@@ -1,7 +1,9 @@
 # Release Notes
 
 ## Cennznet V1.0.0
-* TODO
+
+[Docker Image (TODO)](about:blank)
+* Integrates Plug V1.0.0
 
 # Repository Relationships
 
