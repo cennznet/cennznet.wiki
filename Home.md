@@ -1,5 +1,3 @@
-# Welcome to the cennznet wiki!
-
 # Release Notes
 
 ## Cennznet V1.0.0
