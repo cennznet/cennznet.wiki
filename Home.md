@@ -1,4 +1,11 @@
-Welcome to the cennznet wiki!
+# Welcome to the cennznet wiki!
+
+# Release Notes
+
+## Cennznet V1.0.0
+* TODO
+
+# Repository Relationships
 
 Repo relationships:
 - `cennznet/cennznet` depends on `cennznet/plug-blockchain`
