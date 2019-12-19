@@ -1,9 +1,15 @@
+# Useful Links
+* [Docker Images](https://hub.docker.com/r/cennznet/cennznet/tags)
+
 # Release Notes
 
-## Cennznet V1.0.0
+## Cennznet V1.0.0-rc1
 
-[Docker Image (TODO)](about:blank)
+`docker pull cennznet/cennznet:1.0.0-rc1`
+
 * Integrates Plug V1.0.0
+* Replaces AURA consensus with BABE consensus
+* Replaces fees module with transaction-payment
 
 # Repository Relationships
 
