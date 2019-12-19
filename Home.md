@@ -3,17 +3,20 @@
 
 # Release Notes
 
-## Cennznet V1.0.0-rc1
+## CENNZnet v1.0.0-rc1 (Stability) 🔨
 
-`docker pull cennznet/cennznet:1.0.0-rc1`
-
-* Integrates Plug V1.0.0
+* Integrates Plug v1.0.0-rc1
+  - Runtime doughnut permissioning
+  - Block finalization fixes
+  - Extensible transaction format
 * Replaces AURA consensus with BABE consensus
-* Replaces fees module with transaction-payment
+* Replaces `fees` module with `transaction-payment`
+  - Enables setting tx priority via `tip`
+
+Docker image 🐳
+`docker pull cennznet/cennznet:1.0.0-rc1`
 
 # Repository Relationships
 
-Repo relationships:
-- `cennznet/cennznet` depends on `cennznet/plug-blockchain`
-- `cennznet/plug-blockchain` is fork of `paritytech/substrate`
+- `cennznet/cennznet` depends on `plugblockchain/plug-blockchain` (historically `cennznet/plug-blockchain`)
 - `cennznet/substrate` is also a fork of `paritytech/substrate` but its purpose is submit PRs to upstream. No project in `cennznet` depends on it directly.
