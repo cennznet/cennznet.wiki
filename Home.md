@@ -9,5 +9,3 @@ CENNZnet is a blockchain based on Proof of Stake (PoS) consensus algorithm built
 - [Repository Relationships](Repository-Relationships.md)
 - [Making a New Release](Making-a-New-Release.md)
 - [Docker Images](https://hub.docker.com/r/cennznet/cennznet/tags)
-
-## Quickstart
