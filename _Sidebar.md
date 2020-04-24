@@ -1,5 +1,7 @@
 [[/images/logo.png|centrality]]
 
+# CENNZnet
+
 - [Home](Home)
 - Usage
   - [Running a CENNZnet Full Node](Running-a-CENNZnet-Full-Node)
