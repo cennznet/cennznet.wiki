@@ -1,5 +1,3 @@
-# Release Notes
-
 ## CENNZnet v1.0.0-rc1 (Stability) 🔨
 
 * Integrates Plug v1.0.0-rc1
