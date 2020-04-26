@@ -20,7 +20,7 @@ A user can trade via `buyAsset` and `sellAsset` extrinsics, provided the CentraP
 #### Trading Fee
 A fee of 0.3% is charged for trading between a CentraPay-Asset pair or vice-a-versa. For a Cennz->CentraPay trade, 0.3% fee in Cennz is paid. For CentraPay->Cennz trade, 0.3% fee in CentraPay is paid. All fees are put back to the pool. Based on the liquidity provider's contribution to the pool, the fees are distributed among them.
 
-_Note: When neither asset in a trade are CentraPay, the trade is made by executing two exchanges: one between the user and the exchange, and one between the two exchange pools - this will results in paying fees twice, once to each exchange pool._
+_Note: When neither asset in a trade are CentraPay, the trade is made by executing two exchanges: one between the user and the exchange, and one between the two exchange pools - this results in paying fees to each exchange pool._
 
 ### As a Liquidity Provider
 If an asset does not yet have an exchange, it can be created and liquidity added via `addLiquidity`. Liquidity providers are required to deposit an equivalent value of both CentraPay and the relevant asset into the exchange pool.
