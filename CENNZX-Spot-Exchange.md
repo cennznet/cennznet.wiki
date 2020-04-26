@@ -32,10 +32,10 @@ At any time a liquidity provider may withdraw their liquidity via `withdrawLiqui
 ## Applications
 
 ### Paying a Merchant in a Different Asset
-Apart from exchanging between assets, another common use case is when users need to pay others e.g. merchants in an asset they don't have. With CENNZX Spot you can achieve both in one atomic transaction by specifying recipient address and assets to exchange (via assetToAssetTransfer, assetToCoreTransfer and coreToAssetTransfer).
+A common use case is when users need to pay merchants in an asset they don't hold. With CENNZX Spot you can pay a merchant in one atomic transaction by specifying the merchant as the recipient in `buyAsset`.
 
 ### Seamless Fee Payment
-Transaction fees can be paid in any asset, provided there's liquidity in the CENNZX Spot. This is achieved by attaching a `FeeExchange` to an extrinsic which will then seamlessly convert the elected asset into CentraPay for fees. This streamlines user onboarding and in-app experience.
+Transaction fees can be paid in any asset, provided there's liquidity in the CENNZX Spot. This is achieved by attaching a `FeeExchange` to an extrinsic which will then seamlessly convert the elected asset into CentraPay for fees. This streamlines user onboarding and in-app experience. This feature is also available for paying gas on CENNZnet smart contracts.
 
 
 ***
