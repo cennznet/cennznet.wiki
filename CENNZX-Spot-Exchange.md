@@ -51,8 +51,8 @@ The javascript API provides the same interfaces available through the UI.
 
 ```node
 /// Extrinsics
-api.tx.cennzxSpot.buyAsset(assetToSell, assetToBuy, buyAmount, maximumSell);
-api.tx.cennzxSpot.sellAsset(assetToSell, assetToBuy, sellAmount, minimumBuy);
+api.tx.cennzxSpot.buyAsset(recipient, assetToSell, assetToBuy, buyAmount, maximumSell);
+api.tx.cennzxSpot.sellAsset(recipient, assetToSell, assetToBuy, sellAmount, minimumBuy);
 api.tx.cennzxSpot.addLiquidity(assetId, minimumLiqudityToBuy, maximumAssetToPlace, coreAssetToPlace);
 api.tx.cennzxSpot.removeLiquidity(assetId, liquidityToWithdraw, minimumAssetToWithdraw, minimumCoreAssetToWithdraw);
 
@@ -61,6 +61,12 @@ api.rpc.cennzxSpot.buyPrice(assetToBuy, buyAmount, assetToSell);
 api.rpc.cennzxSpot.sellAsset(assetToSell, sellAmount, assetToBuy);
 api.rpc.cennzxSpot.liquidityValue(account, exchangeAsset);
 api.rpc.cennzxSpot.liquidityPrice(exchangeAsset, liquidityAmount);
+```
+
+_Note: if the calling account should always receive the traded token, we can set recipient to `null`:_
+
+```node
+api.tx.cennzxSpot.buyAsset(null, assetToSell, assetToBuy, buyAmount, maximumSell);
 ```
 
 To pay transaction fees in a nominated asset through the CENNZX Spot exchange, we can use a "transaction payment" object:
