@@ -27,7 +27,51 @@ If an asset does not yet have an exchange, it can be created and liquidity added
 
 Alternatively, if an asset does have an exchange, a user can add liquidity via `addLiquidity`, but must provide liquidity in CentraPay and the relevant asset at the ratio currently in the liquidity pool. The cost to add a certain volume of liquidity can be checked at any time using the RPC call `cennzx_liquidityPrice`.
 
-At any time a liquidity provider may withdraw their liquidity via `withdrawLiquidity`. The liquidity provider will receive CentraPay and the relevant asset as a proportion of the total pool holdings equivalent to the proportion of liquidity withdrawn versus the total pool liquidity. The holdings of a liquidity provider can be checked at any time using the RPC call `cennzx_liquidityValue`.
+At any time a liquidity provider may withdraw their liquidity via `removeLiquidity`. The liquidity provider will receive CentraPay and the relevant asset as a proportion of the total pool holdings equivalent to the proportion of liquidity withdrawn versus the total pool liquidity. The holdings of a liquidity provider can be checked at any time using the RPC call `cennzx_liquidityValue`.
+
+## Accessing CENNZX Spot Exchange with the UI
+
+To trade or provide liquidity on the exchange, go to [https://cennznet.io/#/extrinsics](cennznet.io/#/extrinsics), and select `cennzxSpot` from the drop-down menu. There will be options to:
+* `buyAsset` - buy a specific amount of a nominated `buy_asset` in exchange for a maximum amount of `sell_asset`
+* `sellAsset` - sell a specific amount of a nominated `sell_asset` in exchange for at least a minimum amount of `buy_asset`
+* `addLiquidity` - become a liquidity provider
+* `removeLiquidity` - recover your holdings as a liquidity provider
+
+[[/images/ui/extrinsics-cennzx.png|cennzx-extrinsic]]
+
+To access pricing data, go to [https://cennznet.io/#/toolbox](cennznet.io/#/toolbox), and select `cennzxSpot` from the drop-down menu. There will be options to query:
+* `buyPrice` - how much `sell_asset` is required to obtain a specific amount of `buy_asset`
+* `sellPrice` - how much `buy_asset` would be obtained for a specific amount of `sell_asset`
+* `liquidityPrice` - how much liquidity would cost in terms of a specific asset and CentraPay on that asset's exchange
+* `liquidityValue` - the value of an account's liquidity holding for a specific asset exchange
+
+## Accessing CENNZX Spot Exchange with the API
+
+The javascript API provides the same interfaces available through the UI.
+
+```node
+/// Extrinsics
+api.tx.cennzxSpot.buyAsset(assetToSell, assetToBuy, buyAmount, maximumSell);
+api.tx.cennzxSpot.sellAsset(assetToSell, assetToBuy, sellAmount, minimumBuy);
+api.tx.cennzxSpot.addLiquidity(assetId, minimumLiqudityToBuy, maximumAssetToPlace, coreAssetToPlace);
+api.tx.cennzxSpot.removeLiquidity(assetId, liquidityToWithdraw, minimumAssetToWithdraw, minimumCoreAssetToWithdraw);
+
+/// RPC Calls
+api.rpc.cennzxSpot.buyPrice(assetToBuy, buyAmount, assetToSell);
+api.rpc.cennzxSpot.sellAsset(assetToSell, sellAmount, assetToBuy);
+api.rpc.cennzxSpot.liquidityValue(account, exchangeAsset);
+api.rpc.cennzxSpot.liquidityPrice(exchangeAsset, liquidityAmount);
+```
+
+To pay transaction fees in a nominated asset through the CENNZX Spot exchange, we can use a "transaction payment" object:
+```node
+import {generateTransactionPayment} from '@cennznet/types/runtime/transaction-payment/TransactionPayment';
+// ...
+const transactionPayment = generateTransactionPayment({tip:0, assetId:CENNZ, maxPayment});
+const unsub = await api.tx.genericAsset.transfer(CENNZ, bob.address, 10000)
+  .signAndSend(alice,  {transactionPayment}, (result) => {
+// ...etc
+```
 
 ## Applications
 
