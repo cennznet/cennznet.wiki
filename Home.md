@@ -1,11 +1,23 @@
 [[/images/centrality.png|centrality]]
 
-CENNZnet is a blockchain based on Proof of Stake (PoS) consensus algorithm built on top of [Plug](https://github.com/plugblockchain/plug-blockchain/). The PoS algorithm facilitates fairness compared to the widely used Proof of Work algorithm through a mechanism called staking [TODO: link to explain]. It also allows our CENNZnet users to participate in the process of staking and get rewarded for it. CENNZnet implements an internal currency exchange system, fully managed by the users, to provide multiple ways of achieving financial gains. Decentralized applications (DApps) built on CENNZnet can seamlessly interact with the users of other DApps and the application services can be (1) delegated and (2) permissioned through our proprietary [Doughnut](https://github.com/cennznet/doughnut-rs) protocol.
+CENNZnet is a blockchain based on Proof of Stake (PoS) consensus algorithm built on top of the [Plug](https://github.com/plugblockchain/plug-blockchain/) framework. The PoS algorithm facilitates fairness compared to the widely used Proof of Work algorithm through a process of staking. It also allows our CENNZnet users to participate in the process of staking and get rewarded for it. CENNZnet implements an internal currency exchange system, fully managed by the users, to provide multiple ways of achieving financial gains. Decentralized applications (DApps) built on CENNZnet can seamlessly interact with the users of other DApps and the application services can be (1) delegated and (2) permissioned through our proprietary [Doughnut](https://github.com/cennznet/doughnut-rs) protocol.
 
-## Resources
+# Resources
 
 - [Running a Full Node](Running-a-Full-Node)
 - [Release Notes](Release-Notes)
 - [Repository Relationships](Repository-Relationships)
 - [Making a New Release](Making-a-New-Release)
 - [Docker Images](https://hub.docker.com/r/cennznet/cennznet/tags)
+
+# Quick start
+
+To start a node named `my-node`:
+```console
+$ docker run cennznet/cennznet:1.0.0 \
+    --chain=azalea \
+    --name=my-node\
+    --telemetry-url=ws://telemetry.polkadot.io:1024
+```
+
+Check `my-node` is running [here](https://telemetry.polkadot.io/#list/CENNZnet%20Azalea)
