@@ -11,7 +11,8 @@ As market maker (or liquidity provider) on an order book exchange, you maintain 
 For the determination of the exchange rate, it uses a constant product market maker, where investors lock up some amount of two assets, forming the assets' "Reserve Pool" for that exchange. In CENNZnet the two assets are always CentraPay and one other asset.
 
 As a rough guide, the exchange rate is based on the ratio between the size of the two asset's Reserve Pool.
-For example, given that for Asset A to CentraPay(CPAY)'s exchange contains a reserve pool size of 10,000 Asset A and 1,000 CPAY, then the exchange rate of Asset A to CPAY will roughly be 10(Asset A):1(CPAY).
+For example, given that for Asset A to CentraPay(CPAY)'s exchange contains a reserve pool size of 10,000 Asset A and 1,000 CPAY, then the exchange rate of Asset A to CPAY will roughly be:
+10(Asset A):1(CPAY).
 
 The protocol will attempt to keep the product of two assets' "Reserve Pool" constant. So as the size of the "Reserve Pool" of asset changes, so will the Exchange rate. Generally, as the Reserve Pool shrinks in size, the asset will become more valuable, and vice versa.
 
