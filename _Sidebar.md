@@ -3,7 +3,13 @@
 # CENNZnet
 
 - [Home](Home)
-- Usage
-  - [Running a Full Node](Running-a-Full-Node)
-- [Release Notes](Release-Notes.md)
-- [Repository Relationships](Repository-Relationships.md)
+- Getting Started
+    - [Installing Dependencies](Installing-Dependencies)
+    - [Running a Full Node](Running-a-Full-Node)
+    - [Docker Images](https://hub.docker.com/r/cennznet/cennznet/tags)
+- Features
+    - [CENNZX Spot Exchange](CENNZX-Spot-Exchange)
+- Developer
+    - [Release Notes](Release-Notes)
+    - [Repository Relationships](Repository-Relationships)
+    - [Making a New Release](Making-a-New-Release)
