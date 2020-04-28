@@ -21,8 +21,7 @@ Make sure Rust is installed on your machine (see [here](Installing-Dependencies#
 Clone the repository and build the binary:
 
 ```console
-$ git clone https://github.com/cennznet/cennznet --branch 1.0.0
-$ cd cennznet
+$ git clone https://github.com/cennznet/cennznet --branch 1.0.0 && cd cennznet
 $ ./init.sh             # install required toolchains
 $ cargo build --release # build
 ```
@@ -33,4 +32,12 @@ $ ./target/release/cennznet \
     --chain=genesis/azalea.raw.json \
     --name=<NODE_NAME> \
     --telemetry-url=ws://telemetry.polkadot.io:1024
+```
+
+## Other Flags
+
+To get detailed descriptions on the flags, run either of the following:
+```console
+$ docker run cennznet/cennznet:1.0.0 --help  # using docker
+$ ./target/release/cennznet -- --help        # using binary
 ```
