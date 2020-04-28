@@ -1,5 +1,3 @@
-[[https://portal.centrality.ai/wp-content/uploads/2019/03/icon1-3.png]]
-
 The CENNZX Spot enables seamless fee payment experience on CENNZnet and makes token exchange instant and easy. The CENNZX Spot eliminates rent extraction and centralised services, while prioritising decentralisation, usability and security.
 
 ## Overview
