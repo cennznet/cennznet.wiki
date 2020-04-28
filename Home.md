@@ -4,13 +4,18 @@ CENNZnet is a blockchain based on Proof of Stake (PoS) consensus algorithm built
 
 # Resources
 
-- [Running a Full Node](Running-a-Full-Node)
-- [Release Notes](Release-Notes)
-- [Repository Relationships](Repository-Relationships)
-- [Making a New Release](Making-a-New-Release)
-- [Docker Images](https://hub.docker.com/r/cennznet/cennznet/tags)
+- Getting Started
+    - [Installing Dependencies](Installing-Dependencies)
+    - [Running a Full Node](Running-a-Full-Node)
+    - [Docker Images](https://hub.docker.com/r/cennznet/cennznet/tags)
+- Features
+    - [CENNZX Spot Exchange](CENNZX-Spot-Exchange)
+- Developer
+    - [Release Notes](Release-Notes)
+    - [Repository Relationships](Repository-Relationships)
+    - [Making a New Release](Making-a-New-Release)
 
-# Quick start
+# Quick Start
 
 To start a node named `my-node`:
 ```console
@@ -20,4 +25,6 @@ $ docker run cennznet/cennznet:1.0.0 \
     --telemetry-url=ws://telemetry.polkadot.io:1024
 ```
 
-Check `my-node` is running [here](https://telemetry.polkadot.io/#list/CENNZnet%20Azalea)
+Check `my-node` is running [here](https://telemetry.polkadot.io/#list/CENNZnet%20Azalea).
+
+*For more details on running a node, look at [Running a Full Node](Running-a-Full-Node).*
