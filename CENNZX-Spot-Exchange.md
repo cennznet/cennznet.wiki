@@ -7,8 +7,13 @@ Unlike the order book trading exchange model, where there are buy orders and sel
 
 As market maker (or liquidity provider) on an order book exchange, you maintain a spread between two assets and slowly accumulate profits, but this usually requires you to have a large amount of initial capital. Whereas on CENNZX Spot, it pulls liquidity from a number of providers, automates pricing and spread and fees are split proportional to their contribution - hence a much more user-friendly and decentralised experience. The protocol does not collect any platform fees. All fees are put back to the pool and collected when a liquidity provider exits from the pool.
 
-### Price Determination
-For price determination, it uses a constant product market maker, where you lock up reserves of two assets - in CENNZnet it's always CentraPay and one other asset. The protocol keeps the product of two assets constant. For example, if a liquidity provider locks up an initial 1000 CentraPay and 10 CENNZ, then the product `1000 x 10 = 10,000` never drops (technically the constant grows slightly as fees get put back to the pool after each trade). This means the price is based off the ratio of the two assets and is set by arbitrageurs.
+### Price Determination / Exchange Rate
+For the determination of the exchange rate, it uses a constant product market maker, where investors lock up some amount of two assets, forming the assets' "Reserve Pool" for that exchange. In CENNZnet the two assets are always CentraPay and one other asset.
+
+As a rough guide, the exchange rate is based on the ratio between the size of the two asset's Reserve Pool.
+For example, given that for Asset A to CentraPay(CPAY)'s exchange contains a reserve pool size of 10,000 Asset A and 1,000 CPAY, then the exchange rate of Asset A to CPAY will roughly be 10(Asset A):1(CPAY).
+
+The protocol will attempt to keep the product of two assets' "Reserve Pool" constant. So as the size of the "Reserve Pool" of asset changes, so will the Exchange rate. Generally, as the Reserve Pool shrinks in size, the asset will become more valuable, and vice versa.
 
 ## Using the Exchange
 
@@ -85,6 +90,7 @@ A common use case is when users need to pay merchants in an asset they don't hol
 ### Seamless Fee Payment
 Transaction fees can be paid in any asset, provided there's liquidity in the CENNZX Spot. This is achieved by attaching a `FeeExchange` to an extrinsic which will then seamlessly convert the elected asset into CentraPay for fees. This streamlines user onboarding and in-app experience. This feature is also available for paying gas on CENNZnet smart contracts.
 
+In the "transaction payment" example provided in the section above, the ```transactionPayment``` object created contains ways to pay for the transaction fee for the ```transfer``` extrinsics call. ```assetId:CENNZ``` can be replaced with any asset ID, and the CENNZ X Exchange will automatically convert it into the correct asset for fee payment. 
 
 ***
 
