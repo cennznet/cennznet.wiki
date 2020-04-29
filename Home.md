@@ -8,6 +8,8 @@ CENNZnet is a blockchain based on Proof of Stake (PoS) consensus algorithm built
     - [Installing Dependencies](Installing-Dependencies)
     - [Running a Full Node](Running-a-Full-Node)
     - [Docker Images](https://hub.docker.com/r/cennznet/cennznet/tags)
+    - [Interact with CENNZnet using the API](Interact-with-CENNZnet--using-the-API)
+    - [Interact with CENNZnut using the UI](Exploring-the-CENNZnet-UI)
 - Features
     - [CENNZX Spot Exchange](CENNZX-Spot-Exchange)
     - [Sylo Runtime Modules](Sylo-Runtime-Modules)
@@ -15,6 +17,9 @@ CENNZnet is a blockchain based on Proof of Stake (PoS) consensus algorithm built
     - [Release Notes](Release-Notes)
     - [Repository Relationships](Repository-Relationships)
     - [Making a New Release](Making-a-New-Release)
+- Reference
+    - [Javascript API](Javascript-API-Reference)
+    - [Transaction Error Codes](Transaction-Error-Codes)
 
 # Quick Start
 
