@@ -29,57 +29,57 @@ api.tx.syloE2Ee.replenishPkbs(device_id, pre_key_bundles);
 api.tx.syloE2Ee.withdrawPkbs(request_id, wanted_pre_key_bundles);
 
 /// - State
-api.query.syloE2Ee.preKeyBundles((account_id, device_id));
+api.query.syloE2Ee.preKeyBundles((account_id, device_id)); // Returns `Vec<PreKeyBundle>`
 ```
 ```node
 /// Sylo Groups
 /// - Extrinsics
-api.query.syloGroups.acceptInvite(group_id, payload, invite_key, inbox_id, signature, group_data);
-api.query.syloGroups.createGroup(group_id, meta, invites, group_data);
-api.query.syloGroups.createInvites(group_id, invites);
-api.query.syloGroups.leaveGroup(group_id, group_key);
-api.query.syloGroups.revokeInvites(group_id, invite_keys);
-api.query.syloGroups.updateMember(group_id, meta);
-api.query.syloGroups.upsertGroupMeta(group_id, meta);
+api.tx.syloGroups.acceptInvite(group_id, payload, invite_key, inbox_id, signature, group_data);
+api.tx.syloGroups.createGroup(group_id, meta, invites, group_data);
+api.tx.syloGroups.createInvites(group_id, invites);
+api.tx.syloGroups.leaveGroup(group_id, group_key);
+api.tx.syloGroups.revokeInvites(group_id, invite_keys);
+api.tx.syloGroups.updateMember(group_id, meta);
+api.tx.syloGroups.upsertGroupMeta(group_id, meta);
 
 /// - State
-api.query.syloGroups.groups(group_id);
-api.query.syloGroups.memberships(account_id);
-api.query.syloGroups.memberDevices(group_id);
+api.query.syloGroups.groups(group_id); // Returns `Group`
+api.query.syloGroups.memberships(account_id); // Returns `Vec<AccountId, u32>`
+api.query.syloGroups.memberDevices(group_id); // Returns `Vec<Hash>`
 ```
 
 ```node
 /// Sylo Inbox
 /// - Extrinsics
-api.query.syloInbox.addValue(peer_id, value);
-api.query.syloInbox.deleteValues(value_ids);
+api.tx.syloInbox.addValue(peer_id, value);
+api.tx.syloInbox.deleteValues(value_ids);
 
 /// - State
-api.query.syloInbox.nextIndexes(account_id);
-api.query.syloInbox.values(account_id);
+api.query.syloInbox.nextIndexes(account_id); // Returns `MessageId`
+api.query.syloInbox.values(account_id); // Returns `Vec<(MessageId, Message)>`
 ```
 
 ```node
 /// Sylo Response
 /// - Extrinsics
-api.query.syloResponse.removeResponse(request_id);
+api.tx.syloResponse.removeResponse(request_id);
 
 /// - State
-api.query.syloResponse.responses((account_id, request_id));
+api.query.syloResponse.responses((account_id, request_id)); // Returns `Response`
 ```
 
 ```node
 /// Sylo Vault
 /// - Extrinsics
-api.query.syloVault.deleteValues(keys);
-api.query.syloVault.upsertValue(key, value);
+api.tx.syloVault.deleteValues(keys);
+api.tx.syloVault.upsertValue(key, value);
 
 /// - State
-api.query.syloVault.vault(account_id);
+api.query.syloVault.vault(account_id); // Returns `Vec<(VaultKey, ValueValue)>`
 ```
 
 ```node
 /// Sylo Device
 /// - State
-api.query.syloDevice.devices(account_id);
+api.query.syloDevice.devices(account_id); // Returns `Vec<DeviceId>`
 ```
