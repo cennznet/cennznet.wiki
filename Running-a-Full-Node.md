@@ -24,7 +24,6 @@ Clone the repository and build the binary:
 $ git clone https://github.com/cennznet/cennznet --branch 1.0.0 && cd cennznet
 $ cargo build --release # build
 ```
-Note that if you are using windows, you may need to use Linux subsystem to build Cennznet. You can follow the instructions here to [Setup for Linux Subsystem for Windows](https://github.com/plugblockchain/plug-blockchain/wiki/Set-up-the-compiler-toolchain-environment-for-Windows).
 
 Then run the binary directly:
 ```console
