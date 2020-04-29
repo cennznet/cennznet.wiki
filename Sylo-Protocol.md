@@ -4,7 +4,7 @@ Note: Sylo is based off https://en.wikipedia.org/wiki/Signal_Protocol
 
 [Sylo whitepapers](https://www.sylo.io/whitepaper/)
 
-## Accessing Sylo API with the UI
+## Accessing Sylo with the UI
 
 There are several runtime modules which expose the Sylo interfaces:
 * syloE2Ee - exposes device registration along with the PreBundleKeyPairs required for signal protocol.
