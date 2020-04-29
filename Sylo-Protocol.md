@@ -45,5 +45,41 @@ api.query.syloGroups.upsertGroupMeta(group_id, meta);
 /// - State
 api.query.syloGroups.groups(group_id);
 api.query.syloGroups.memberships(account_id);
-api.query.syloGroups.member_devices(group_id);
+api.query.syloGroups.memberDevices(group_id);
+```
+
+```node
+/// Sylo Inbox
+/// - Extrinsics
+api.query.syloInbox.addValue(peer_id, value);
+api.query.syloInbox.deleteValues(value_ids);
+
+/// - State
+api.query.syloInbox.nextIndexes(account_id);
+api.query.syloInbox.values(account_id);
+```
+
+```node
+/// Sylo Response
+/// - Extrinsics
+api.query.syloResponse.removeResponse(request_id);
+
+/// - State
+api.query.syloResponse.responses((account_id, request_id));
+```
+
+```node
+/// Sylo Vault
+/// - Extrinsics
+api.query.syloVault.deleteValues(keys);
+api.query.syloVault.upsertValue(key, value);
+
+/// - State
+api.query.syloVault.vault(account_id);
+```
+
+```node
+/// Sylo Device
+/// - State
+api.query.syloDevice.devices(account_id);
 ```
