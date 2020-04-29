@@ -78,7 +78,7 @@ console.log(`Alice is transferring 1_500_000_000 to Bob`);
 // Sign and send a transfer from Alice to Bob
 const assetId = 16001
 const txHash = await api.tx.genericAsset
-  .transfer(keyring.bob.address, "1_500_000_000", assetId)
+  .transfer(assetId, keyring.bob.address, 1_500_000_000)
   .signAndSend(keyring.alice);
 
 // Show the hash
@@ -103,8 +103,8 @@ Put the following code directly after the definition of `const keyring`:
 ```node
 const assetId = 16001
 let [alice_balance, bob_balance] = await Promise.all([
-  api.query.genericAsset.freeBalance(keyring.alice.address, assetId),
-  api.query.genericAsset.freeBalance(keyring.bob.address, assetId),
+  api.query.genericAsset.freeBalance(assetId, keyring.alice.address),
+  api.query.genericAsset.freeBalance(assetId, keyring.bob.address),
 ]);
 
 console.log(`Alice's balance (before): ${alice_balance}`);
@@ -114,8 +114,8 @@ console.log(`Bob's   balance (before): ${bob_balance}`);
 Put the following code at the end of the `run()` function:
 ```node
 [alice_balance, bob_balance] = await Promise.all([
-  api.query.genericAsset.freeBalance(keyring.alice.address, assetId),
-  api.query.genericAsset.freeBalance(keyring.bob.address, assetId),
+  api.query.genericAsset.freeBalance(assetId, keyring.alice.address),
+  api.query.genericAsset.freeBalance(assetId, keyring.bob.address),
 ]);
 
 console.log(`Alice's balance (after):  ${alice_balance}`);
@@ -126,11 +126,13 @@ If we run this code (`node index.js`), we should see something similar to:
 
 ```
 ...
-Alice's balance (before): 1152921504606846976
-Bob's   balance (before): 1152921504606846976
-Transaction submitted with hash <Some Hash>
-Alice's balance (after):  1152921503007886676
-Bob's   balance (after):  1152921506106846976
+You are connected to chain Development using CENNZnet Node v1.0.0
+Alice's balance (before): 999999999999992634556502193
+Bob's   balance (before): 1000000000000000001500000000
+Alice is transferring 1_500_000_000 to Bob
+Transaction submitted with hash <Some hash>
+Alice's balance (after):  999999999999992634556502193
+Bob's   balance (after):  1000000000000000001500000000
 ```
 
 Alice and Bob are very rich, so even a transfer of 1.5 trillion doesn't affect their accounts much.
