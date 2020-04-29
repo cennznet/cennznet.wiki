@@ -53,9 +53,10 @@ During development, you may want to interact with a local test net to test your 
 
 ## Connecting to your Local test blockchain via UI
 Once the local test chain is up and running, you can interact with it using the cennznet webpage UI. 
-Go to the website: https://cennznet.io/#/settings
-For the first option: ```remote node/endpoint to connect to``` select "Local Node" option instead of "CENNZnet", then select "Save and refresh".
-You should be able to connect to the local chain now, and send transactions and queries via the website UI.
+1. Go to the website: https://cennznet.io/#/settings
+2. For the first option: ```remote node/endpoint to connect to``` select "Local Node" option instead of "CENNZnet"
+3. Select "Save and refresh".
+You should be able to connect to the local chain now and send transactions and queries via the website UI.
 
 
 ## Other Flags
