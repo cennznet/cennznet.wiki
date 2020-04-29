@@ -29,7 +29,7 @@ Should see output similar to:
 ```
 Connecting to ws://localhost:9944
 ...
-You are connected to chain Development using Awesome Node v2.0.0-alpha.5
+You are connected to chain Development using CENNZnet Node v1.0.0
 ```
 
 ### A brief tour of index.js
