@@ -1,10 +1,8 @@
->>Sylo Description and Overview here
+This documents the API to the Sylo runtime modules on CENNZnet. To access the API for building a D'App on the Sylo platform, see the [official Sylo documentation](https://developers.sylo.io/sylo-protocol#api-reference).
 
-Note: Sylo is based off https://en.wikipedia.org/wiki/Signal_Protocol
+The Sylo runtime modules are build to support the [Signal Protocol](https://en.wikipedia.org/wiki/Signal_Protocol).
 
-[Sylo whitepapers](https://www.sylo.io/whitepaper/)
-
-## Accessing Sylo with the UI
+## Accessing Sylo Runtime Modules with the UI
 
 There are several runtime modules which expose the Sylo interfaces:
 * syloE2Ee - exposes device registration along with the PreBundleKeyPairs required for signal protocol.
@@ -17,7 +15,7 @@ There are several runtime modules which expose the Sylo interfaces:
 
 Sylo storage can be accessed on [cennznet.io/#/chainstate](https://cennznet.io/#/chainstate), and select any of the `sylo` modules from the drop-down menu. 
 
-## Accessing Sylo modules with the API
+## Accessing Sylo Runtime Modules with the API
 
 The javascript API provides the same interfaces available through the UI.
 
