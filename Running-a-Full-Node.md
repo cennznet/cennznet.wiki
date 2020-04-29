@@ -42,10 +42,10 @@ During development, you may want to interact with a local test net to test your 
 ```
 ./target/release/cennznet --chain=dev --base-path=/tmp/cennznet --name=test --validator --alice --unsafe-ws-external --ws-port=9944 --rpc-cors=all
 ```
---chain=dev means the local developer chain will be launched
---validator : Launch the chain with a local node as validator. The blockchain cannot produce new blocks if there are no validator connected.
---alice : use alice's account as the "origin" of the local node.
---unsafe-ws-external --ws-port=9944 --rpc-cors=all : Enables WebSocket so the node can be accessed using Cennznet's Web UI.
+``` --chain=dev``` means the local developer chain will be launched
+``` --validator``` : Launch the chain with a local node as validator. The blockchain cannot produce new blocks if there are no validator connected.
+``` --alice``` : use alice's account as the "origin" of the local node.
+``` --unsafe-ws-external --ws-port=9944 --rpc-cors=all``` : Enables WebSocket so the node can be accessed using Cennznet's Web UI.
 
 ## Connecting to your Local test blockchain via UI
 Once the local test chain is up and running, you can interact with it using the cennznet webpage UI. 
