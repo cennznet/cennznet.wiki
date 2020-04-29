@@ -10,6 +10,7 @@
     - [Send Message to CENNZnet](Send-Message-to-CENNZnet)
 - Features
     - [CENNZX Spot Exchange](CENNZX-Spot-Exchange)
+    - [Sylo Runtime Modules](Sylo-Runtime-Modules)
 - Developer
     - [Release Notes](Release-Notes)
     - [Repository Relationships](Repository-Relationships)
