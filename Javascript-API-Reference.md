@@ -34,7 +34,7 @@ const txHash = await api.tx.genericAsset
 
 ## CENNZnet Runtime Modules
 
-### Generic Asset
+### 1. Generic Asset
 
 ```node
 api.tx.genericAsset.transfer(asset, to, amount)
@@ -65,7 +65,7 @@ api.query.genericAsset.reservedBalance(asset, who)
 ```
 Get the reserved balance of `asset` held by account `who`.
 
-### CENNZX Spot
+### 2. CENNZX Spot
 
 ```node
 api.tx.cennzxSpot.buyAsset(recipient, asset_to_sell, asset_to_buy, buy_amount, maximum_sell)
@@ -130,7 +130,7 @@ api.rpc.cennzxSpot.liquidityPrice(asset_id, liquidity_amount)
 ```
 Get the cost in (`core_asset`, `trade_asset`) to buy `liquidity_amount` from the `asset_id` exchange pool.
 
-### Attestation
+### 3. Attestation
 
 ```node
 api.tx.attestation.setClaim(holder, topic, value)
