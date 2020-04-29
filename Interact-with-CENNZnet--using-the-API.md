@@ -140,5 +140,5 @@ Alice and Bob are very rich, so even a transfer of 1.5 trillion doesn't affect t
 For more information on using the API:
 * [Polkadot API docs](https://polkadot.js.org/api/start/)
 
-## Send message to the contract
-Refer to [call the contract](https://substrate.dev/substrate-contracts-workshop/#/0/calling-your-contract) in Substrate 
+## Send Messages to Smart Contracts
+To use the API with Smart Contracts, refer to [call the contract](https://substrate.dev/substrate-contracts-workshop/#/0/calling-your-contract) in Substrate 
