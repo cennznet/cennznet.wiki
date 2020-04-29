@@ -48,7 +48,7 @@ run("ws://localhost:9944")
 The API itself is provided by a call to the blockchain. The types specify Pl^g specific types which are additional to the `@polkadot/api` library. In your application, you may develop new types for your runtime modules which will need to be included here.
 ```node
 // Create the API and wait until ready
-  const api = await Api.create({
+const api = await Api.create({
   provider: address
 });
 ```
