@@ -11,7 +11,7 @@ There are several Sylo runtime modules:
 * syloResponse - an API for managing the response to removing PreKeyBundles
 * syloVault - a simple key-value pair storage for binary data, primarily used by syloGroups
 
-These can be accessed from the drop down menu on [https://cennznet.io/#/extrinsics](cennznet.io)
+These can be accessed from the drop down menu on [cennznet.io/#/extrinsics](https://cennznet.io/#/extrinsics)
 
 [[/images/ui/extrinsics-sylo.png|sylo-extrinsic]]
 
