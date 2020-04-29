@@ -129,3 +129,22 @@ Get the value of liquidity owned by `account_id` for the exchange pool holding `
 api.rpc.cennzxSpot.liquidityPrice(asset_id, liquidity_amount)
 ```
 Get the cost in (`core_asset`, `trade_asset`) to buy `liquidity_amount` from the `asset_id` exchange pool.
+
+### Attestation
+
+```node
+api.tx.attestation.setClaim(holder, topic, value)
+```
+Make a claim of `value` on `topic` about `holder`. 
+
+* `holder` - Account ID of the claim `holder`
+* `topic` - The claim topic encoded as a U256
+* `value` - The claim value encoded as a U256
+
+```node
+api.tx.attestation.removeClaim(holder, topic)
+```
+Remove a previously made claim on `topic` about `holder`. 
+
+* `holder` - Account ID of the claim `holder`
+* `topic` - The claim topic encoded as a U256
