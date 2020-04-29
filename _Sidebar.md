@@ -17,4 +17,5 @@
     - [Repository Relationships](Repository-Relationships)
     - [Making a New Release](Making-a-New-Release)
 - Reference
+    - [Javascript API](Javascript-API-Reference)
     - [Transaction Error Codes](Transaction-Error-Codes)
