@@ -15,7 +15,7 @@ const api = await Api.create({
 The object needs:
 * The websocket address (for testing locally, the default is `ws://localhost:9944`)
 
-The import required to build the API object ios:
+The import required to build the API object is:
 ```node
 const { Api } = require('@cennznet/api');
 ```
