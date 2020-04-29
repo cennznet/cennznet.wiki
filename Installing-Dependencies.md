@@ -14,4 +14,4 @@ $ brew cask install docker      # macOS
 $ sudo apt install docker.io    # Ubuntu
 ```
 
-Note that if you are using windows, you may need to use Linux subsystem to build Cennznet. You can follow the instructions here to [Setup for Linux Subsystem for Windows](https://github.com/plugblockchain/plug-blockchain/wiki/Set-up-the-compiler-toolchain-environment-for-Windows). Once the Linux subsystem is setup, you can then install Rust.
+Note that if you want to build Cennznet locally(instead of running a docker image) on Windows, you may need to use Linux subsystem. You can follow the instructions here to [Setup for Linux Subsystem for Windows](https://github.com/cennznet/cennznet/wiki/Set-up-Linux-Sub-system-for-Windows).
