@@ -7,6 +7,7 @@
     - [Installing Dependencies](Installing-Dependencies)
     - [Running a Full Node](Running-a-Full-Node)
     - [Docker Images](https://hub.docker.com/r/cennznet/cennznet/tags)
+    - [Send Message to CENNZnet](Send-Message-to-CENNZnet)
 - Features
     - [CENNZX Spot Exchange](CENNZX-Spot-Exchange)
 - Developer
