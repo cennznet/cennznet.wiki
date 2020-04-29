@@ -4,12 +4,14 @@ The Sylo runtime modules are build to support the [Signal Protocol](https://en.w
 
 ## Accessing Sylo Runtime Modules with the UI
 
-There are several runtime modules which expose the Sylo interfaces:
+There are several Sylo runtime modules:
 * syloE2Ee - exposes device registration along with the PreBundleKeyPairs required for signal protocol.
 * syloGroups - an API for creating and managing user groups
 * syloInbox - an API for sending and receiving binary data into a messaging system
 * syloResponse - an API for managing the response to removing PreKeyBundles
 * syloVault - a simple key-value pair storage for binary data, primarily used by syloGroups
+
+These can be accessed from the drop down menu on [https://cennznet.io/#/extrinsics](cennznet.io)
 
 [[/images/ui/extrinsics-sylo.png|sylo-extrinsic]]
 
