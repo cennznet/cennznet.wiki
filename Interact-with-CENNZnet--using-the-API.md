@@ -1,33 +1,23 @@
-How to send send transaction to CENNZnet
-
-Use Generic Asset for example
-
-Start you local dev node with CENNZnet:
-
-```sh
-docker run cennznet/cennznet:1.0.0 --chain=dev --name=alice --base-path=/tmp/alice --validator --alice --unsafe-ws-external --ws-port=9944 --rpc-cors=all
-```
-
-## 
 ## Installation and Setup
 
 Install Node.js (`>=10.16.3`) and Yarn (`>= 1.19.0`).
 
 Clone the api template project and configure it
 ```
-git clone https://github.com/plugblockchain/api-template.git
+git clone https://github.com/cennznet/api-template.git
 cd api-template
 yarn install
 ```
 
 Run your built node (see previous step if you haven't built a node yet). This time, we will add the arguments `--unsafe-ws-external --ws-port=9944 --rpc-cors=all` which ensures that we can access the full API. This is not recommended for validator nodes on a full distributed blockchain; but it is fine for testing.
-```
-../../target/debug/awesome-node --chain=dev --base-path=/tmp/awesome-test --validator --alice --unsafe-ws-external --ws-port=9944 --rpc-cors=all
+
+```sh
+docker run cennznet/cennznet:1.0.0 --chain=dev --name=alice --base-path=/tmp/alice --validator --alice --unsafe-ws-external --ws-port=9944 --rpc-cors=all
 ```
 
 If you want to know more about these parameters use:
-```
-../../target/debug/awesome-node --help
+```sh
+docker run cennznet/cennznet:1.0.0 --help
 ```
 
 Run the default script:
@@ -76,7 +66,7 @@ const [chain, nodeName, nodeVersion] = await Promise.all([
 
 ## Using the API
 
-### Sending a transaction to the blockchain
+### 1. Sending a transaction to the blockchain
 
 Add the following to the end of the `run()` function:
 
@@ -87,8 +77,9 @@ const keyring = testingPairs.default({ type: 'sr25519'});
 console.log(`Alice is transferring 1_500_000_000 to Bob`);
 
 // Sign and send a transfer from Alice to Bob
-const txHash = await api.tx.balances
-  .transfer(keyring.bob.address, "1_500_000_000")
+const assetId = 16001
+const txHash = await api.tx.genericAsset
+  .transfer(keyring.bob.address, "1_500_000_000", assetId)
   .signAndSend(keyring.alice);
 
 // Show the hash
@@ -107,28 +98,29 @@ We are using the `keyring.alice` and `keyring.bob` test accounts which are immed
 
 Next, we want to confirm the transfer actually happens, so we will check the account balances before and after the transfer.
 
-### Getting data from the blockchain
+### 2. Getting data from the blockchain
 
 Put the following code directly after the definition of `const keyring`:
 ```node
+const assetId = 16001
 let [alice_balance, bob_balance] = await Promise.all([
-  api.query.balances.account(keyring.alice.address),
-  api.query.balances.account(keyring.bob.address),
+  api.query.genericAsset.freeBalance(keyring.alice.address, assetId),
+  api.query.genericAsset.freeBalance(keyring.bob.address, assetId),
 ]);
 
-console.log(`Alice's balance (before): ${alice_balance.free}`);
-console.log(`Bob's   balance (before): ${bob_balance.free}`);
+console.log(`Alice's balance (before): ${alice_balance}`);
+console.log(`Bob's   balance (before): ${bob_balance}`);
 ```
 
 Put the following code at the end of the `run()` function:
 ```node
 [alice_balance, bob_balance] = await Promise.all([
-  api.query.balances.account(keyring.alice.address),
-  api.query.balances.account(keyring.bob.address),
+  api.query.genericAsset.freeBalance(keyring.alice.address, assetId),
+  api.query.genericAsset.freeBalance(keyring.bob.address, assetId),
 ]);
 
-console.log(`Alice's balance (after):  ${alice_balance.free}`);
-console.log(`Bob's   balance (after):  ${bob_balance.free}`);
+console.log(`Alice's balance (after):  ${alice_balance}`);
+console.log(`Bob's   balance (after):  ${bob_balance}`);
 ```
 
 If we run this code (`node index.js`), we should see something similar to:
