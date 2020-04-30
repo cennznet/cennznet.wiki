@@ -19,3 +19,30 @@ Details of the Doughnut and CENNZnut are captured in the [Doughnut Paper](https:
 
 Details of Pact is available in the [Pact Documentation](https://github.com/cennznet/pact/tree/master/design/pact)
 
+## Using Javascript SDK to create a doughnut
+
+**TODO**: The SDK to build a CENNZnet doughnut is still in progress. 
+
+## Send a doughnut to CENNZnet using the API
+
+### 1. Create a signed and encoded doughnut
+
+**TODO**
+
+### 2. Add the encoded doughnut to an extrinsic
+
+We will do a `genericAsset.transfer` and add the encoded doughnut in the option parameter.
+
+```js
+// Create the API and wait until ready
+const api = await Api.create({ provider: "ws://localhost:9944" });
+
+// Send transfer extrinsic with doughnut
+const options = { doughnut: doughnut.encode() };
+const txHash = await api.tx.genericAsset
+  .transfer(assetId, keyring.charlie.address, 1500000000)
+  .signAndSend(keyring.bob, options);
+```
+
+## Send a doughnut to CENNZnet using the UI
+**TODO** Not available in UI yet
