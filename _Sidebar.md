@@ -12,6 +12,7 @@
 - Features
     - [CENNZX Spot Exchange](CENNZX-Spot-Exchange)
     - [Sylo Runtime Modules](Sylo-Runtime-Modules)
+    - [Doughnut Permissioning](Doughnut-Permissioning)
 - Developer
     - [Release Notes](Release-Notes)
     - [Repository Relationships](Repository-Relationships)
