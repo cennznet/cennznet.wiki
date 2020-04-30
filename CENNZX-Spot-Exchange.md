@@ -35,7 +35,7 @@ At any time a liquidity provider may withdraw their liquidity via `removeLiquidi
 
 ## Accessing CENNZX Spot Exchange with the UI
 
-To trade or provide liquidity on the exchange, go to [https://cennznet.io/#/extrinsics](cennznet.io/#/extrinsics), and select `cennzxSpot` from the drop-down menu. There will be options to:
+To trade or provide liquidity on the exchange, go to [cennznet.io][cennznet_io_extrinsics], and select `cennzxSpot` from the drop-down menu. There will be options to:
 * `buyAsset` - buy a specific amount of a nominated `buy_asset` in exchange for a maximum amount of `sell_asset`
 * `sellAsset` - sell a specific amount of a nominated `sell_asset` in exchange for at least a minimum amount of `buy_asset`
 * `addLiquidity` - become a liquidity provider
@@ -43,7 +43,7 @@ To trade or provide liquidity on the exchange, go to [https://cennznet.io/#/extr
 
 [[/images/ui/extrinsics-cennzx.png|cennzx-extrinsic]]
 
-To access pricing data, go to [https://cennznet.io/#/toolbox](cennznet.io/#/toolbox), and select `cennzxSpot` from the drop-down menu. There will be options to query:
+To access pricing data, go to [cennznet.io][cennznet_io_toolbox], and select `cennzxSpot` from the drop-down menu. There will be options to query:
 * `buyPrice` - how much `sell_asset` is required to obtain a specific amount of `buy_asset`
 * `sellPrice` - how much `buy_asset` would be obtained for a specific amount of `sell_asset`
 * `liquidityPrice` - how much liquidity would cost in terms of a specific asset and CentraPay on that asset's exchange
@@ -86,14 +86,19 @@ const unsub = await api.tx.genericAsset.transfer(CENNZ, bob.address, 10000)
 ## Applications
 
 ### Paying a Merchant in a Different Asset
+
 A common use case is when users need to pay merchants in an asset they don't hold. With CENNZX Spot you can pay a merchant in one atomic transaction by specifying the merchant as the recipient in `buyAsset`.
 
 ### Seamless Fee Payment
+
 Transaction fees can be paid in any asset, provided there's liquidity in the CENNZX Spot. This is achieved by attaching a `FeeExchange` to an extrinsic which will then seamlessly convert the elected asset into CentraPay for fees. This streamlines user onboarding and in-app experience. This feature is also available for paying gas on CENNZnet smart contracts.
 
 In the "transaction payment" example provided in the section above, the ```transactionPayment``` object created contains ways to pay for the transaction fee for the ```transfer``` extrinsics call. ```assetId:CENNZ``` can be replaced with any asset ID, and the CENNZ X Exchange will automatically convert it into the correct asset for fee payment. 
 
 ***
 
+The CENNZX Spot is inspired by the [Uniswap protocol][uniswap]
 
-The CENNZX Spot is inspired by the [Uniswap protocol](https://uniswap.org/whitepaper.pdf).
+[cennznet_io_extrinsics]: https://cennznet.io/#/extrinsics
+[cennznet_io_toolbox]: https://cennznet.io/#/toolbox
+[uniswap]: https://uniswap.org/whitepaper.pdf
