@@ -13,7 +13,7 @@ For example, if `Alice` wants to let `Bob` use her account, but only to send tok
 * `Alice` signs the doughnut and gives it to `Bob`
 * When `Bob` wants to send funds to `Charlie` with `Alice`'s account, `Bob` should attach the doughnut when signing and sending an extrinsic.
 
-In CENNZNet the Doughnut protocol requires a "cennznet" permission domain with a "CENNZnut" embedded. We optionally embed "Pact" constraints within the "CENNZnut" to further limit the actions which can be taken with delegated permissions.
+In CENNZnet the Doughnut protocol requires a "cennznet" permission domain with a "CENNZnut" embedded. We optionally embed "Pact" constraints within the "CENNZnut" to further limit the actions which can be taken with delegated permissions.
 
 Details of the Doughnut and CENNZnut are captured in the [Doughnut Paper](https://github.com/cennznet/doughnut-paper).
 
