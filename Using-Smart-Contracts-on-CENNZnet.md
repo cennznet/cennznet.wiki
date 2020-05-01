@@ -20,10 +20,59 @@ Navigate to [https://cennznet.io/#/contracts](cennznet.io/#/contracts)
 
 [[images/ui/contract-empty.png]]
 
-Click on the Code tab.
+Click the Code tab.
 
 [[images/ui/contract-code.png]]
 
-Click on Upload WASM, select
+Click "Upload WASM", select your WASM and metadata.json (under contract ABI) and click "Upload".
+
+[[images/ui/contract-upload.png]]
+
+Click "deploy" to deploy the uploaded WASM on an account. Usually, you will want a specific account just for the smart contract.
+
+[[images/ui/contract-deploy.png]]
+
+## Deployment and Execution with CENNZnet API
+
+When using contracts with the API, you will need the following additional imports:
+
+```node
+const { compactAddLength, u8aToU8a} = require('@polkadot/util');
+const fs = require('fs');
+```
+
+#### Uploading a contract
+```node
+let wasm = fs.readFileSync("myContract.wasm");
+await api.tx.contracts.putCode(gas_limit, compactAddLength(u8aToU8a(wasm)));
+```
+* `gas_limit` - specifies the maximum amount of gas to speed on uploading the contract
+* `wasm` needs to be encoded appropriately for transport and have the length added.
+
+#### Instantiating a contract
+```node
+api.tx.contracts.instantiate(endowment, gas_limit, code_hash, compactAddLength(dataload));
+```
+* `endowment` - the amount of CentraPay that the created contract account will be endowed with (taken from the caller)
+* `gas_limit` - specifies the maximum amount of gas to speed on instantiating the contract
+* `code_hash` - the hash of the contract WASM being instantiated
+* `dataload` - the instantiation function to call and its encoded arguments
+
+#### Calling a contract
+```node
+api.tx.contracts.call(contract_address, transfer, gas_limit, compactAddLength(dataload));
+```
+* `contract_address` - the address of the smart contract to call
+* `transfer` - specifies an amount of CentraPay funds to transfer to the contract - this can be set to 0, but may be required by some contracts.
+* `gas_limit` - specifies the maximum amount of gas to speed on calling the contract
+* `dataload` - the function to call and its encoded arguments
+
+#### Additional Notes
+
+Using the contract API is an advanced topic. It is recommended when making extrinsic calls that you subscribe to the result, and check the contents for information such as the contract hash and the instantiated address.
+
+The metadata.json file generated when creating a contract provides the 32-bit addresses for the contract's function calls - this is important to check when using `instantiate` and `call`.
+
+
 
 
