@@ -41,7 +41,7 @@ const { compactAddLength, u8aToU8a} = require('@polkadot/util');
 const fs = require('fs');
 ```
 
-#### Uploading a contract
+### Uploading a contract
 ```node
 let wasm = fs.readFileSync("myContract.wasm");
 await api.tx.contracts.putCode(gas_limit, compactAddLength(u8aToU8a(wasm)));
@@ -49,7 +49,7 @@ await api.tx.contracts.putCode(gas_limit, compactAddLength(u8aToU8a(wasm)));
 * `gas_limit` - specifies the maximum amount of gas to speed on uploading the contract
 * `wasm` needs to be encoded appropriately for transport and have the length added.
 
-#### Instantiating a contract
+### Instantiating a contract
 ```node
 api.tx.contracts.instantiate(endowment, gas_limit, code_hash, compactAddLength(dataload));
 ```
@@ -58,7 +58,7 @@ api.tx.contracts.instantiate(endowment, gas_limit, code_hash, compactAddLength(d
 * `code_hash` - the hash of the contract WASM being instantiated
 * `dataload` - the instantiation function to call and its encoded arguments
 
-#### Calling a contract
+### Calling a contract
 ```node
 api.tx.contracts.call(contract_address, transfer, gas_limit, compactAddLength(dataload));
 ```
@@ -67,7 +67,7 @@ api.tx.contracts.call(contract_address, transfer, gas_limit, compactAddLength(da
 * `gas_limit` - specifies the maximum amount of gas to speed on calling the contract
 * `dataload` - the function to call and its encoded arguments
 
-#### Additional Notes
+### Additional Notes
 
 Using the contract API is an advanced topic. It is recommended when making extrinsic calls that you subscribe to the result, and check the contents for information such as the contract hash and the instantiated address.
 
