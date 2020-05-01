@@ -13,6 +13,7 @@
     - [CENNZX Spot Exchange](CENNZX-Spot-Exchange)
     - [Sylo Runtime Modules](Sylo-Runtime-Modules)
     - [Doughnut Permissioning](Doughnut-Permissioning)
+    - [Smart Contracts](Using-Smart-Contracts-on-CENNZnet)
 - Developer
     - [Release Notes](Release-Notes)
     - [Repository Relationships](Repository-Relationships)
