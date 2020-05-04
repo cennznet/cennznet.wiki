@@ -20,4 +20,5 @@
     - [Making a New Release](Making-a-New-Release)
 - Reference
     - [Javascript API](Javascript-API-Reference)
+      - [Subscriptions](Subscriptions)
     - [Transaction Error Codes](Transaction-Error-Codes)
