@@ -1,4 +1,4 @@
-The storage on CENNZnet is always changing. The CENNZnet API provides a subscription mechanism; so as soon as the storage that you care about changes, your D'App gets updates.
+The storage on CENNZnet is always changing. The CENNZnet API provides a subscription mechanism; this allows your D'App to update as soon as the storage that you care about changes.
 
 General details of subscription mechanisms are described in the [Polkadot API docs](https://polkadot.js.org/api/start/); this guide provides a summary and examples for CENNZnet.
 
@@ -7,15 +7,17 @@ General details of subscription mechanisms are described in the [Polkadot API do
 In the API getting started guide, we get a user's balance by calling:
 
 ```js
-let balance = await api.query.genericAsset.freeBalance(assetId, keyring.alice.address);
+let balance = await api.query.genericAsset
+  .freeBalance(assetId, keyring.alice.address);
 ```
 
-If we want to subscribe to Alice's `freeBalance`, we add a callback function:
+If we want to subscribe to Alice's `freeBalance`, we add a callback function
 * The callback function will be called every time Alice's free balance of `assetId` is updated.
 * The query now returns an `unsub` callback; we should call this when we no longer need our subscription.
 
 ```js
-let unsub = await api.query.genericAsset.freeBalance(assetId, keyring.alice.address, (balance) => {
+let unsub = await api.query.genericAsset
+  .freeBalance(assetId, keyring.alice.address, (balance) => {
   console.log(`Alice has ${balance} in asset(${assetId})`);
 });
 ```
