@@ -28,9 +28,21 @@ Click "Upload WASM", select your WASM and metadata.json (under contract ABI) and
 
 [[images/ui/contract-upload.png]]
 
-Click "deploy" to deploy the uploaded WASM on an account. Usually, you will want a specific account just for the smart contract.
+Click "deploy" to deploy the uploaded WASM on an account.
+
+* Deployment creates a new account and links it to the smart contract.
+* You will need to provide an 'endowment' to keep the account alive.
+* You also have the option of selecting which instantiation function to use. In our case, we have `new` or `default`.
 
 [[images/ui/contract-deploy.png]]
+
+After deployment the contract will show up on the Contracts tab.
+
+[[images/ui/contract-deployed.png]]
+
+Click on execute, and you will be able to execute code on the contract.
+
+[[images/ui/contract-call.png]]
 
 ## Deployment and Execution with CENNZnet API
 
