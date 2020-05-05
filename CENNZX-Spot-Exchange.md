@@ -53,7 +53,7 @@ To access pricing data, go to [cennznet.io][cennznet_io_toolbox], and select `ce
 
 The javascript API provides the same interfaces available through the UI.
 
-```node
+```js
 /// Extrinsics
 api.tx.cennzxSpot.buyAsset(recipient, assetToSell, assetToBuy, buyAmount, maximumSell);
 api.tx.cennzxSpot.sellAsset(recipient, assetToSell, assetToBuy, sellAmount, minimumBuy);
@@ -62,7 +62,7 @@ api.tx.cennzxSpot.removeLiquidity(assetId, liquidityToWithdraw, minimumAssetToWi
 
 /// RPC Calls
 api.rpc.cennzx.buyPrice(assetToBuy, buyAmount, assetToSell);
-api.rpc.cennzx.sellAsset(assetToSell, sellAmount, assetToBuy);
+api.rpc.cennzx.sellPrice(assetToSell, sellAmount, assetToBuy);
 api.rpc.cennzx.liquidityValue(account, exchangeAsset);
 api.rpc.cennzx.liquidityPrice(exchangeAsset, liquidityAmount);
 ```
