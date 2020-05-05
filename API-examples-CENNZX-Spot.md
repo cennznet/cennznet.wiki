@@ -86,18 +86,47 @@ let txHash = await api.tx.cennzxSpot
 
 Usually, for trade-critical transactions, you will want to ensure that the trade completes successfully as well. See the [Generic Assets API Examples](API-examples-Generic-Assets) for how to subscribe to an extrinsics outcome.
 
-
 ## Investing
+Putting assets into the exchange means that your assets will grow as fees are accumulated from traders using the exchange.
 
+You could first check the liquidity price of putting assets into a pool. Say we wanted to put CENNZ and CentraPay into a pool:
+```js
+let cennz = 16001;
+let liquidityAmount = 1000;
+let (centraPayPrice, cennzPrice) = api.rpc.cennzx.liquidityPrice(cennz, liquidityAmount);
 
+console.log(`To buy ${liquidityAmount} liquidity from the CENNZ exchange will cost:\n\t ${centraPayPrice} CentraPay\n\t ${cennzPrice} CENNZ`);
+```
+We should see something like this:
+```
+To buy 1000 liquidity from the CENNZ exchange will cost:
+   1001 CentraPay
+   1003 CENNZ`
+```
 
+To add liquidity into a pool:
+```js
+let txHash = await api.tx.cennzxSpot
+  .addLiquidity(cennz, liquidityAmount, cennzPrice, centraPayPrice)
+  .signAndSend(keyring.alice);
+```
 
+You can check the value of your held liquidity at any time:
+```js
+let (liquidityAmount, centraPayValue, cennzValue) = api.rpc.cennzx.liquidityValue(keyring.alice.address, cennz);
 
-* Putting liquidity into a pool
-* Removing liqudity from a pool
-* Trading
-  * Buy
-  * Sell
-  * Paying Someone Else using a different Asset than the one you carry
-* RPC calls to get prices etc
-* RPC calls for liquidity
+console.log(`Holding ${liquidityAmount} liquidity in the CENNZ exchange. Current value:\n\t ${centraPayValue} CentraPay\n\t ${cennzValue} CENNZ`);
+```
+We should see something like this:
+```
+Holding 1000 liquidity in the CENNZ exchange. Current value:
+   1001 CentraPay
+   1003 CENNZ`
+```
+
+Finally, to convert liquidity back into assets, we use:
+```js
+let txHash = await api.tx.cennzxSpot
+  .removeLiquidity(cennz, liquidityAmount, cennzValue, centraPayValue)
+  .signAndSend(keyring.alice);
+```
