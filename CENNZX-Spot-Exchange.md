@@ -61,10 +61,10 @@ api.tx.cennzxSpot.addLiquidity(assetId, minimumLiqudityToBuy, maximumAssetToPlac
 api.tx.cennzxSpot.removeLiquidity(assetId, liquidityToWithdraw, minimumAssetToWithdraw, minimumCoreAssetToWithdraw);
 
 /// RPC Calls
-api.rpc.cennzxSpot.buyPrice(assetToBuy, buyAmount, assetToSell);
-api.rpc.cennzxSpot.sellAsset(assetToSell, sellAmount, assetToBuy);
-api.rpc.cennzxSpot.liquidityValue(account, exchangeAsset);
-api.rpc.cennzxSpot.liquidityPrice(exchangeAsset, liquidityAmount);
+api.rpc.cennzx.buyPrice(assetToBuy, buyAmount, assetToSell);
+api.rpc.cennzx.sellAsset(assetToSell, sellAmount, assetToBuy);
+api.rpc.cennzx.liquidityValue(account, exchangeAsset);
+api.rpc.cennzx.liquidityPrice(exchangeAsset, liquidityAmount);
 ```
 
 _Note: if the calling account should always receive the traded token, we can set recipient to `null`:_
@@ -93,7 +93,7 @@ A common use case is when users need to pay merchants in an asset they don't hol
 
 Transaction fees can be paid in any asset, provided there's liquidity in the CENNZX Spot. This is achieved by attaching a `FeeExchange` to an extrinsic which will then seamlessly convert the elected asset into CentraPay for fees. This streamlines user onboarding and in-app experience. This feature is also available for paying gas on CENNZnet smart contracts.
 
-In the "transaction payment" example provided in the section above, the ```transactionPayment``` object created contains ways to pay for the transaction fee for the ```transfer``` extrinsics call. ```assetId:CENNZ``` can be replaced with any asset ID, and the CENNZ X Exchange will automatically convert it into the correct asset for fee payment. 
+In the "transaction payment" example provided in the section above, the ```transactionPayment``` object created contains ways to pay for the transaction fee for the ```transfer``` extrinsics call. ```assetId:CENNZ``` can be replaced with any asset ID, and the CENNZ X Exchange will automatically convert it into the correct asset for fee payment.
 
 ***
 

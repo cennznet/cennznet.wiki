@@ -32,6 +32,19 @@ const txHash = await api.tx.genericAsset
   .signAndSend(keyring.alice, {doughnut: encoded_doughnut});
 ```
 
+### Paying Transaction Fees Using a Non-Fee Asset
+
+Transaction fees are usually paid in CentraPay, however fees can be paid in another token by using a `TransactionPayment` object:
+
+```js
+import {generateTransactionPayment} from '@cennznet/types/runtime/transaction-payment/TransactionPayment';
+// ...
+const transactionPayment = generateTransactionPayment({tip:0, assetId:CENNZ, maxPayment});
+const unsub = await api.tx.genericAsset.transfer(CENNZ, bob.address, 10000)
+  .signAndSend(alice,  {transactionPayment}, (result) => {
+// ...etc
+```
+
 ## CENNZnet Runtime Modules
 
 ### 1. Generic Asset
@@ -41,7 +54,7 @@ api.tx.genericAsset.transfer(asset, to, amount)
 ```
 Transfer `amount` of `asset` from the sender's free balance to the `to` account.
 
-* `asset` - Asset Id of the asset to transfer 
+* `asset` - Asset Id of the asset to transfer
 * `to` - Receiver of the asset
 * `amount` - Amount to send
 
@@ -72,10 +85,10 @@ api.tx.cennzxSpot.buyAsset(recipient, asset_to_sell, asset_to_buy, buy_amount, m
 ```
 Buy `asset_to_buy` with `asset_to_sell`. User specifies an exact `buy_amount` and a `maximum_sell` amount.
 
-* `recipient` - Account to receive `buy_amount`, defaults to origin if `null` 
-* `asset_to_sell` - Asset ID to sell 
-* `asset_to_buy` - Asset ID to buy 
-* `buy_amount` - The amount of `asset_to_buy` to purchase 
+* `recipient` - Account to receive `buy_amount`, defaults to origin if `null`
+* `asset_to_sell` - Asset ID to sell
+* `asset_to_buy` - Asset ID to buy
+* `buy_amount` - The amount of `asset_to_buy` to purchase
 * `maximum_sell` - Maximum `asset_to_sell` we are willing to pay
 
 ```node
@@ -83,21 +96,21 @@ api.tx.cennzxSpot.sellAsset(recipient, asset_to_sell, asset_to_buy, sell_amount,
 ```
 Sell `asset_to_sell` for `asset_to_buy`. User specifies an exact `sell_amount` and a `minimum_buy` amount.
 
-* `recipient` - Account to receive `buy_amount`, defaults to origin if `null` 
-* `asset_to_sell` - Asset ID to sell 
-* `asset_to_buy` - Asset ID to buy 
+* `recipient` - Account to receive `buy_amount`, defaults to origin if `null`
+* `asset_to_sell` - Asset ID to sell
+* `asset_to_buy` - Asset ID to buy
 * `sell_amount` - The amount of `asset_to_sell` to trade
 * `minimum_buy` - Minimum `asset_to_buy` we are willing to trade for
 
 ```node
 api.tx.cennzxSpot.addLiquidity(asset_id, minimum_liquidity, asset_amount, core_amount)
 ```
-Deposit core asset and trade asset the current ratio to mint `liquidity`. 
+Deposit core asset and trade asset the current ratio to mint `liquidity`.
 Returns amount of `liquidity` minted.
 
-* `asset_id` - The trade asset ID 
-* `min_liquidity` - The minimum liquidity to add 
-* `asset_amount` - Amount of trade asset to add 
+* `asset_id` - The trade asset ID
+* `min_liquidity` - The minimum liquidity to add
+* `asset_amount` - Amount of trade asset to add
 * `core_amount` - Amount of core asset to add
 
 ```node
@@ -105,28 +118,28 @@ api.tx.cennzxSpot.removeLiquidity(asset_id, liquidity_to_withdraw, min_asset_wit
 ```
 Burn exchange `liquidity` to withdraw core asset and trade asset at the current ratio
 
-* `asset_id` - The trade asset ID 
-* `liquidity_to_withdraw` - Amount of user's liquidity to withdraw 
-* `min_asset_withdraw` - The minimum trade asset withdrawn 
+* `asset_id` - The trade asset ID
+* `liquidity_to_withdraw` - Amount of user's liquidity to withdraw
+* `min_asset_withdraw` - The minimum trade asset withdrawn
 * `min_core_withdraw` - The minimum core asset withdrawn
 
 ```node
-api.rpc.cennzxSpot.buyPrice(asset_to_buy, buy_amount, asset_to_sell)
+api.rpc.cennzx.buyPrice(asset_to_buy, buy_amount, asset_to_sell)
 ```
 Get the price in `asset_to_sell` to buy `buy_amount` of `asset_to_buy`.
 
 ```node
-api.rpc.cennzxSpot.sellPrice(asset_to_sell, sell_amount, asset_to_buy)
+api.rpc.cennzx.sellPrice(asset_to_sell, sell_amount, asset_to_buy)
 ```
 Get the value of `asset_to_buy` when selling `sell_amount` of `asset_to_sell`.
 
 ```node
-api.rpc.cennzxSpot.liquidityValue(account_id, asset_id)
+api.rpc.cennzx.liquidityValue(account_id, asset_id)
 ```
 Get the value of liquidity owned by `account_id` for the exchange pool holding `asset_id`.
 
 ```node
-api.rpc.cennzxSpot.liquidityPrice(asset_id, liquidity_amount)
+api.rpc.cennzx.liquidityPrice(asset_id, liquidity_amount)
 ```
 Get the cost in (`core_asset`, `trade_asset`) to buy `liquidity_amount` from the `asset_id` exchange pool.
 
@@ -135,7 +148,7 @@ Get the cost in (`core_asset`, `trade_asset`) to buy `liquidity_amount` from the
 ```node
 api.tx.attestation.setClaim(holder, topic, value)
 ```
-Make a claim of `value` on `topic` about `holder`. 
+Make a claim of `value` on `topic` about `holder`.
 
 * `holder` - Account ID of the claim `holder`
 * `topic` - The claim topic encoded as a U256
@@ -144,7 +157,7 @@ Make a claim of `value` on `topic` about `holder`.
 ```node
 api.tx.attestation.removeClaim(holder, topic)
 ```
-Remove a previously made claim on `topic` about `holder`. 
+Remove a previously made claim on `topic` about `holder`.
 
 * `holder` - Account ID of the claim `holder`
 * `topic` - The claim topic encoded as a U256
