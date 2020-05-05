@@ -22,4 +22,7 @@
     - [Javascript API](Javascript-API-Reference)
         - [Subscriptions](Subscriptions)
         - [Examples](API-examples)
+            - [Generic Assets](API-examples-Generic-Assets)
+            - [CENNZX Spot](API-examples-CENNZX-Spot)
+            - [Attestation](API-examples-Attestation)
     - [Transaction Error Codes](Transaction-Error-Codes)
