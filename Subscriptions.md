@@ -39,7 +39,7 @@ The result is a hash of the transaction, but this does not guarantee that the tr
 To monitor and determine the status of a transaction, we use a subscription:
 
 ```js
-const unsub = await api.tx.balances
+const unsub = await api.tx.genericAsset
   .transfer(assetId, keyring.bob.address, 1500000000)
   .signAndSend(alice, (result) => {
     console.log(`Current status is ${result.status}`);
@@ -62,9 +62,9 @@ Transactions can be in the following states:
 A finalized transaction does not mean that it was successful - it only means it was included in a finalized block. If we need to know whether a transaction was successful, then check the event record:
 
 ```js
-const unsub = await api.tx.balances
+const unsub = await api.tx.genericAsset
   .transfer(assetId, keyring.bob.address, 1500000000)
-  .signAndSend(alice, ({ events = [], status }) => {
+  .signAndSend(keyring.alice, ({ events = [], status }) => {
     console.log(`Current status is ${status.type}`);
 
     if (status.isFinalized) {
