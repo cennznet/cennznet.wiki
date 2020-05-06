@@ -15,14 +15,17 @@ console.log(`${issuers}`); // gets an array of account ids
 
 To query all of the `topic`s of claims which have been issued by Bob about Alice, use:
 ```js
-let topics = await api.query.attestation.issuers([keyring.alice.address, keyring.bob.address]);
+let topics = await api.query.attestation
+.issuers([keyring.alice.address, keyring.bob.address]);
 console.log(`${topics}`); // gets an array of topics
 ```
 
 To query the `value` of a specific claim with `topic: "Level of Awesomeness"` issued by Bob about Alice, use:
 ```js
-let value = await api.query.attestation.values([keyring.alice.address, keyring.bob.address, "Level of Awesomeness"]);
-console.log(`${HexToString(value.toString())}`); // Hex output needs to be converted to see the string
+let value = await api.query.attestation
+.values([keyring.alice.address, keyring.bob.address, "Level of Awesomeness"]);
+// Hex output needs to be converted to see the string
+console.log(`${HexToString(value.toString())}`);
 
 function HexToString(hex) {
   str = "";
@@ -48,7 +51,8 @@ If Alice wants to closely monitor her level of awesomeness, she can subscribe to
 
 ```js
 let unsub = await api.query.attestation
-.issuers([keyring.alice.address, keyring.bob.address, "Level of Awesomeness"], (value) => {
+.issuers([keyring.alice.address, keyring.bob.address, "Level of Awesomeness"],
+(value) => {
   console.log(`Bob thinks Alice is ${HexToString(value.toString())} awesome.`);
 });
 ```
