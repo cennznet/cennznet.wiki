@@ -14,8 +14,10 @@ We will cover 3 example use-cases:
 Using smart contracts in the API is complex and will not be covered in this guide. However a good starting point is the [Smart Contracts on CENNZnet](Using-Smart-Contracts-on-Cennznet) page, and following the included links for more information when necessary.
 
 For more details about each of the three modules, please refer to their dedicated example pages
-Generic Asset Module:[Detailed Examples](https://github.com/cennznet/cennznet/wiki/API-examples-Generic-Assets)  
+Generic Asset Module:[Detailed Examples](https://github.com/cennznet/cennznet/wiki/API-examples-Generic-Assets)
+  
 CennzX Spot exchange: [Detailed Examples](https://github.com/cennznet/cennznet/wiki/API-examples-CENNZX-Spot)
+
 Attestation Module: [Detailed Examples](https://github.com/cennznet/cennznet/wiki/API-examples-Attestation)
 
 ### How to get started with the JS app
