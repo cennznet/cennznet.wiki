@@ -2,7 +2,6 @@ The examples used here will focus on CENNZ and CentraPay assets, thier asset IDs
 * CentraPay - id `16000`
 * CENNZ - id `16001`
 
-
 ## Trading
 
 Trading on CENNZXSpot allow you to either `buy` or `sell` a specific `amount` of asset at a market rate.
