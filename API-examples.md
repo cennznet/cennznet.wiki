@@ -13,6 +13,9 @@ We will cover 3 example use-cases:
 
 Using smart contracts in the API is complex and will not be covered in this guide. However a good starting point is the [Smart Contracts on CENNZnet](Using-Smart-Contracts-on-Cennznet) page, and following the included links for more information when necessary.
 
+For more details about each of the three modules, please refer to their dedicated reference pages
+
+
 ### How to get started with the JS app
 
 
