@@ -123,6 +123,9 @@ Use case: Alice wants to exchange some Asset with ID 16000 into Asset with ID 16
 The easiest way to add liquidity is via the Cennznet GUI. 
 Go to https://cennznet.io/#/extrinsics
 Add liquidity to the exchange pool of 16000 and 16001.
+
+[[images/ui/add_liquidity.png]]
+
 In this example, we will add 1,000,000,000 units of 16000, and 200,000,000 of 16001.
 The exchange rate will be expected to be around 1:5.
 
