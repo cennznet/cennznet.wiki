@@ -84,7 +84,6 @@ Use case: Alice want to send 2,000,000 units of asset ID:16000 to Bob. For this,
 node index.js balances
 
 Response:
->>>balances
 Asset:16000: A: 1000000000000000000000000000, B:1000000000000000000000000000
 ```
 
@@ -95,7 +94,6 @@ node index.js transfer bob 987654321 16000 true
 
 
 Response:
->>>transfer
 Current status is Ready
 Current status is InBlock
 Current status is Finalized
@@ -134,7 +132,6 @@ In our demo app call:
 node index.js buy_asset alice 16000 16001 100
 
 Response:
->>>buy_asset
 Current status is Ready
 Buying asset:16001, amount:100
 Current status is InBlock
@@ -162,7 +159,6 @@ node index.js set_claim bob coolness average
 node index.js query_claim bob coolness
 
 Response:
->>>query_claim
 Claim about:bob on topic:coolness
 Has value:average
 ```
@@ -179,7 +175,6 @@ node index.js set_claim bob coolness super-duper
 node index.js query_claim bob coolness
 
 Response:
->>>query_claim
 Claim about:bob on topic:coolness
 Has value:super-duper
 ```
@@ -198,7 +193,6 @@ node index.js remove_claim bob coolness
 node index.js query_claim bob coolness 
 
 Response:
->>>query_claim
 Claim about:bob on topic:coolness
 Has value:
 ```
