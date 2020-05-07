@@ -21,7 +21,7 @@ Items covered in this guide include:
 
 We will cover 3 example use-cases:
 - Sending and Receiving Assets using the [Generic Assets](API-examples-Generic-Assets) module
-- Trading and Investing in the [CENNZX Spot Exchange](#cennzx-spot-exchange)
+- Trading in the [CENNZX Spot Exchange](#cennzx-spot-exchange)
 - Setting and checking for claims using [Attestation]
 
 ### How to get started with the JS app
@@ -80,13 +80,105 @@ If you want to find out more about how the JS API is being called, you can find 
 
 
 ### Example use-cases
+The example app provides you with some example code on how to use some of the JS API to interact with CENNZnet. 
+In this section, we will use some example use-cases to demonstrate how this app can be used.
+
 #### Sending and receiving Assets
- 
+Use case: Alice want to send 2,000,000 units of asset ID:16000 to Bob. For this, you can use the "transfer" call.
+1. Check the starting balances:
+
+```
+node index.js balances
+
+Response:
+>>>balances
+Asset:16000: A: 1000000000000000000000000000, B:1000000000000000000000000000
+```
+
+2. Make the transfer transaction:
+
+```
+node index.js transfer bob 987654321 16000 true
 
 
-#### Trading and investing in the CENNZX spot exchange
+Response:
+>>>transfer
+Current status is Ready
+Current status is InBlock
+Current status is Finalized
+Transaction included at blockHash 0xadccc68ac731d5e1aea2c76a94103e48a5aac8464cdc8700804751d45190a826
+	' {"ApplyExtrinsic":2}: genericAsset.Transferred:: [16000,"5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY","5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty",987654321]
+	' {"ApplyExtrinsic":2}: system.ExtrinsicSuccess:: [{"weight":10000,"class":"Normal","paysFee":true}]
+Transfer with sub to events. Amount:987654321, Asset:16000
+Transaction is Successful
+```
+
+3. Check the new balances
+
+```
+node index.js balances
+
+Response:                     
+Asset:16000: A: 999999999999999999012345679, B:1000000000000000000987654321
+```
+As you can see, Alice has transferred some money into Bob's account.
+
+#### Trading in the CENNZX spot exchange
 
 #### Setting and checking for claims using the Attestation module
+Use case: Alice wants to make some "Claim" about her opinion about Bob.
+1. Create the claim
+Alice claims that bob's "coolness" has a value of "average"
+```
+node index.js set_claim bob coolness average
+```
 
+2. Query the claim 
+
+```
+node index.js query_claim bob coolness
+
+Response:
+>>>query_claim
+Claim about:bob on topic:coolness
+Has value:average
+```
+
+3. Update the claim
+
+```
+node index.js set_claim bob coolness super-duper
+```
+
+4. Query the new value
+
+```
+node index.js query_claim bob coolness
+
+Response:
+>>>query_claim
+Claim about:bob on topic:coolness
+Has value:super-duper
+```
+The value has been updated.
+
+
+5. Removing the claim
+
+```
+node index.js remove_claim bob coolness
+```
+
+6. Check if the claim is removed
+
+```
+node index.js query_claim bob coolness 
+
+Response:
+>>>query_claim
+Claim about:bob on topic:coolness
+Has value:
+```
+The value has been removed.
 
 
