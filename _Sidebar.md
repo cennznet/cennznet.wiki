@@ -21,7 +21,7 @@
 - Reference
     - [Javascript API](Javascript-API-Reference)
         - [Subscriptions](Subscriptions)
-        - [Examples](API-examples)
+        - [API example demo app](API-examples)
             - [Generic Assets](API-examples-Generic-Assets)
             - [CENNZX Spot](API-examples-CENNZX-Spot)
             - [Attestation](API-examples-Attestation)
