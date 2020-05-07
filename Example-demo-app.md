@@ -5,7 +5,7 @@ You can find the [code repository here](https://github.com/cennznet/api-example-
 
 Before you start here, please look through the [Cennznet JS API page](https://github.com/cennznet/cennznet/wiki/Interact-with-CENNZnet--using-the-API)
 
-You will need to Install Node.js (>=10.16.3) and Yarn (>= 1.19.0).
+You will need to install Node.js (>=10.16.3) and Yarn (>= 1.19.0).
 
 Items covered in this guide include:
 - How to launch the JS example app.
