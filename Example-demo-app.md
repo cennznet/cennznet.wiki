@@ -3,7 +3,7 @@
 We have created an example JS app with a basic CLI that provides you with examples of using CENNZnet's API.
 You can find the [code repository here](https://github.com/cennznet/api-example-app).
 
-Before you start here, please look through the [Cennznet JS API page](https://github.com/cennznet/cennznet/wiki/Interact-with-CENNZnet--using-the-API)
+Before you start here, please look through the [Cennznet JS API getting started page](https://github.com/cennznet/cennznet/wiki/Interact-with-CENNZnet--using-the-API)
 
 You will need to install Node.js (>=10.16.3) and Yarn (>= 1.19.0).
 
@@ -21,14 +21,14 @@ We will cover 3 example use-cases:
 1. Clone the example app [code repository](https://github.com/cennznet/api-example-app)
 
 ```
-git clone https://github.com/cennznet/api-example-app.git
+git clone git@github.com:cennznet/api-example-app.git
 ```
 
 2. Navigate to your project folder 
 
 ```
 cd api-example-app
-yarn install
+yarn
 cd src
 ```
 
@@ -59,11 +59,13 @@ node index.js transfer -h
 You should now see more info about how to use this command.
 
 ```
-Enter the command you want to call as arguments.
-Supported Commands:
-Generic Asset:
-transfer <to> <amount> <asset_id> <sub>: Alice will transfer some money to <to>
-balances <asset_id>: Check current balances for Alice and Bob
+usage: index.js transfer [-h] to amount [asset_id] [sub]
+
+Positional arguments:
+  to          Who's account to tranfer TO
+  amount      The Amount to transfer
+  asset_id    The Asset ID to transfer
+  sub         Substribe to events regarding this transfer.
 ```
 
 Arguments with [] mean they are optional. If they are not entered, a default value will be used.
