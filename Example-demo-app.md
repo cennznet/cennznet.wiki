@@ -15,7 +15,7 @@ Items covered in this guide include:
 We will cover 3 example use-cases:
 - Sending and Receiving Assets using the [Generic Assets](API-examples-Generic-Assets) module
 - Trading in the [CENNZX Spot Exchange](#cennzx-spot-exchange)
-- Setting and checking for claims using [Attestation]
+- Setting and checking for claims using [Attestation](https://github.com/cennznet/cennznet/wiki/API-examples-Attestation)
 
 ### How to get started with the JS app
 1. Clone the example app [code repository](https://github.com/cennznet/api-example-app)
