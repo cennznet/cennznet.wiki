@@ -21,8 +21,10 @@
 - Reference
     - [Javascript API](Javascript-API-Reference)
         - [Subscriptions](Subscriptions)
-        - [Examples](API-examples)
-            - [Generic Assets](API-examples-Generic-Assets)
-            - [CENNZX Spot](API-examples-CENNZX-Spot)
-            - [Attestation](API-examples-Attestation)
     - [Transaction Error Codes](Transaction-Error-Codes)
+- [Examples](API-examples)
+    - [Demo app](https://github.com/cennznet/cennznet/wiki/Example-demo-app)
+    - [Generic Assets](API-examples-Generic-Assets)
+    - [CENNZX Spot](API-examples-CENNZX-Spot)
+    - [Attestation](API-examples-Attestation)
+
