@@ -119,7 +119,9 @@ As you can see, Alice has transferred some money into Bob's account.
 Use case: Alice wants to exchange some Asset with ID 16000 into Asset with ID 16001
 
 1. Ensure there are liquidity in the exchange pool
+
 [TODO]: Replace this part with an API app command
+
 The easiest way to add liquidity is via the Cennznet GUI. 
 Go to https://cennznet.io/#/extrinsics
 Add liquidity to the exchange pool of 16000 and 16001.
