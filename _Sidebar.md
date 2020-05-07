@@ -22,7 +22,7 @@
     - [Javascript API](Javascript-API-Reference)
         - [Subscriptions](Subscriptions)
     - [Transaction Error Codes](Transaction-Error-Codes)
-- [Examples](API-examples)
+- Examples and Demo app
     - [Demo app](https://github.com/cennznet/cennznet/wiki/Example-demo-app)
     - [Generic Assets](API-examples-Generic-Assets)
     - [CENNZX Spot](API-examples-CENNZX-Spot)
