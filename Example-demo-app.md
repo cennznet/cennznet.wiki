@@ -117,6 +117,7 @@ As you can see, Alice has transferred some money into Bob's account.
 ### Trading in the CENNZX spot exchange
 (Note: The concept of "Asset" is similar to the idea of different Currencies, e.g. NZD, USD, JPY)
 Use case: Alice wants to exchange some Asset with ID 16000 into Asset with ID 16001
+
 1. Ensure there are liquidity in the exchange pool
 [TODO]: Replace this part with an API app command
 The easiest way to add liquidity is via the Cennznet GUI. 
@@ -141,8 +142,6 @@ Transaction included at blockHash 0x6f35cb9bcf79285695c6e77c14a09721893a9d2d6a07
 	' {"ApplyExtrinsic":2}: system.ExtrinsicSuccess:: [{"weight":10000,"class":"Normal","paysFee":true}]
 ```
 Alice has bought 100 unit of 16000 with 502 units of 16001, and the exchange rate was very close to the expected 1:5
-```
-
 
 ### Setting and checking for claims using the Attestation module
 Use case: Alice wants to make some "Claim" about her opinion about Bob.
