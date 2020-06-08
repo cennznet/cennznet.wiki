@@ -27,7 +27,7 @@ Decentralized applications (DApps) built on CENNZnet can seamlessly interact wit
 - Reference
     - [Javascript API](Javascript-API-Reference)
     - [Transaction Error Codes](Transaction-Error-Codes)
-    - [Doughnuts]
+    - [Doughnuts](Doughnuts)
 
 # Quick Start
 
