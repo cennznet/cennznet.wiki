@@ -22,6 +22,8 @@
     - [Javascript API](Javascript-API-Reference)
         - [Subscriptions](Subscriptions)
     - [Transaction Error Codes](Transaction-Error-Codes)
+    - [Doughnuts](Doughnuts)
+
 - Examples and Demo app
     - [Demo app](https://github.com/cennznet/cennznet/wiki/Example-demo-app)
     - [Generic Assets](API-examples-Generic-Assets)
