@@ -29,4 +29,5 @@
     - [Generic Assets](API-examples-Generic-Assets)
     - [CENNZX Spot](API-examples-CENNZX-Spot)
     - [Attestation](API-examples-Attestation)
+    - [CENNZnet identity provider](https://github.com/cennznet/cennznet-identity-provider)
 
