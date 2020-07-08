@@ -31,11 +31,11 @@
 * Integrates Plug v1.0.0-rc3: 
    - Enables gas fee payment in Contracts to be implemented with different strategies
    - Improves the doughnut support
-       - Introduces plugDoughnutApi trait for PlugDoughnut
-       - Adds a delegated runtime dispatch that supports doughnut
-       - Adds an optional doughnut parameter to contract calls
-       - Fixes doughnut validation to input chain timestamp in seconds
-       - Updates doughnut-rs version for codec and schnorrkel compatibility
+       + Introduces plugDoughnutApi trait for PlugDoughnut
+       + Adds a delegated runtime dispatch that supports doughnut
+       + Adds an optional doughnut parameter to contract calls
+       + Fixes doughnut validation to input chain timestamp in seconds
+       + Updates doughnut-rs version for codec and schnorrkel compatibility
    - Improves Attestation module
    - Adds the MultiAccounting trait to Generic Asset
    - Introduces Prometheus metric endpoint and makes many different modules report their metrics
