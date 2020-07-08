@@ -30,18 +30,44 @@
 ## CENNZnet v1.0.0-rc3.1 (Stability) 🔨
 * Integrates Plug v1.0.0-rc3: 
    - Enables gas fee payment in Contracts to be implemented with different strategies
+   - Improves the doughnut support
+       - Introduces plugDoughnutApi trait for PlugDoughnut
+       - Adds a delegated runtime dispatch that supports doughnut
+       - Adds an optional doughnut parameter to contract calls
+       - Fixes doughnut validation to input chain timestamp in seconds
+       - Updates doughnut-rs version for codec and schnorrkel compatibility
    - Improves Attestation module
-   - Updates doughnut-rs version for codec and schnorrkel compatibility
+   - Adds the MultiAccounting trait to Generic Asset
    - Introduces Prometheus metric endpoint and makes many different modules report their metrics
+   - Adds ext_transfer call to Contracts
+   - Adds the Rent projection RPC to Contracts
+   - Adds the subscribe_all_heads RPC
+   - Waits for RPC server to clean up on shutdown
+   - Makes RPC calls to be executed with configured strategy
    - Make Utility/Recovery passthrough always pay a fee
    - Adds fork-awareness and finalization notifications to transaction pool watchers
+   - Introduces Async/await in transaction-graph
    - Allows Contracts to distinguish out of gas from other traps
+   - Does not allow zero Existential Deposit when using Balances
+   - Introduces `OnReapAccount`
+   - Improves and changes the staking module behaviour
+      - Increases the penalty for being offline
+      - keep nominations after getting kicked with zero slash
+      - Introduces safe multi-era slashing for NPoS
+      - Doesn't slash Validators for being offline until 10% at once
    - Opens one substream for each notifications protocol (finality-grandpa)
-   - Waits for RPC server to clean up on shutdown
+   - Improves gossip producing and handling
+      - Introduces time-based gradual gossip
+      - Integrates GossipEngine tasks into `Future` implementation affecting network-gossip and finality-grandpa
+      - Improves handling of global gossip messages in Grandpa
+   - Adds generic voting rule for backing off from the best block in Grandpa 
+   - Makes BABE pass epoch data via intermediates
+   - Backs off BABE block proposal
+   - Exposes runtime information about the extrinsic in the metadata
    - Validates block responses for Sync required data
    - Forgets peer-set manager nodes after 5mn
-   - Adds the subscribe_all_heads RPC
-   - Fixes the notification sinks leak during initial sync of the client
+   - Fixes the notification sinks leak during the initial sync of the client
+   - Adds the renounce candidacy function to elections-phragmen
 * Adds support for multi-currency gas and fee payments
 * Awards transaction fees equally to all validators
 * Adds the CENNZxSpot price query RPC
