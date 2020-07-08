@@ -12,13 +12,7 @@
    - Splits PrimaryPreDigest and SecondaryPreDigest
    - Makes Treasury tip `KeepAlive`
    - Allows Grandpa noting same sets in gossips with different authorities
-   - Adds support for hard forking any pending standard changes to Grandpa
-   - Improves network syncing
-       + Fixes some network syncing issues
-       + Allows syncing to peers with finalized common blocks 
-       + Prioritizes new blocks over old forks when syncing
-   - Adds a tipping protocol to the treasury module
-   - Makes sure AURA slot numbers are strictly increasing
+   - Fixes some network syncing issues
    - Bumps doughnut-rs version
 * Add support for multi-currency payment of the fees including the gas fee
 * Scales down CPAY and CENNZ balances plus fee payments for a better user experience
@@ -59,6 +53,11 @@ Docker image 🐳
    - Adds fork-awareness and finalization notifications to transaction pool watchers
    - Introduces Async/await in transaction-graph
    - Revalidates some transactions on every block import
+   - Improves network syncing
+       + Allows syncing to peers with finalized common blocks 
+       + Prioritizes new blocks over old forks when syncing
+       + Fixes the notification sinks leak during the initial sync of the client
+       + Validates block responses for Sync required data
    - Does not allow zero Existential Deposit when using Balances
    - Introduces `VestingCurrency` trait for Balances
    - Introduces `OnReapAccount`
@@ -72,12 +71,13 @@ Docker image 🐳
        + Integrates GossipEngine tasks into `Future` implementation affecting network-gossip and finality-grandpa
        + Improves handling of global gossip messages in Grandpa
    - Adds generic voting rule for backing off from the best block in Grandpa 
+   - Adds support for hard forking any pending standard changes to Grandpa
    - Makes BABE pass epoch data via intermediates
    - Introduces BABE exponential back-off on missed blocks
+   - Makes sure AURA slot numbers are strictly increasing
+   - Adds a tipping protocol to the treasury module
    - Exposes runtime information about the extrinsic in the metadata
-   - Validates block responses for Sync required data
    - Forgets peer-set manager nodes after 5mn
-   - Fixes the notification sinks leak during the initial sync of the client
    - Adds the renounce candidacy function to elections-phragmen
    - Allows referendums to begin out of order
    - Fixes some economic issues of the democracy module
