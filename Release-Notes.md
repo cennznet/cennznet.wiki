@@ -5,9 +5,9 @@
    - Adds a Generic Asset RPC call for querying asset metadata
    - Fixes a few Generic Asset issues and refactors it for maintainability
    - Enables gas fee payment in Contracts to be implemented with different strategies
+   - Adds Dispatch Method Arguments
    - Adds deposit/withdraw events to EVM module
    - Makes EVM gasometer configurable
-   - Adds Dispatch Method Arguments
    - Allows syncing to peers with finalized common blocks 
    - Fixes propagation in the network
    - Passes transaction source to validate_transaction
