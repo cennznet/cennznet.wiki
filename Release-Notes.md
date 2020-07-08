@@ -1,13 +1,23 @@
 ## CENNZnet v1.1.0-rc1 
 * Integrates Plug v1.0.0-rc4
-   - Transaction pool fixes
-   - Split tx pool and offchain notification handling
-     Instead of having the tx pool and the off-chain worker being feed from the same import notification stream, this pr splits them to use two different streams. The first advantage of this split is that the tx pool will not be spawned anymore in another task and instead will directly process the notification in the same task. This has the advantage of being faster when the system is being under load, as the tx pool will not be waiting for being scheduled to handle the notification.
-   - Add generic asset RPC call for querying asset metadata
-   - Add deposit/withdraw events to EVM module
-
+   - Stabilizes the transaction pool
+   - Splits the notification stream for the transaction pool and the off-chain worker. It makes the whole system faster under load, as the tx pool will not be waiting for being scheduled to handle the notification.
+   - Adds a Generic Asset RPC call for querying asset metadata
+   - Fixes a few Generic Asset issues and refactors it for maintainability
+   - Enables gas fee payment in Contracts to be implemented with different strategies
+   - Adds deposit/withdraw events to EVM module
+   - Makes EVM gasometer configurable
+   - Adds Dispatch Method Arguments
+   - Bumps doughnut-rs version
+   - Allows syncing to peers with finalized common blocks 
+   - Fixes propagation in the network
+   - Passes transaction source to validate_transaction
+   - Splits PrimaryPreDigest and SecondaryPreDigest
+   - Makes Treasury tip `KeepAlive`
+   - Allows Grandpa noting same sets in gossips with different authorities
+   - Adds support for hard forking any pending standard changes to Grandpa
+   - Fixes a couple of network syncing issues
 * Bump stable rust version in build to 1.44.1
-
 
 ## CENNZnet v1.0.0-rc1 (Stability) 🔨
 
