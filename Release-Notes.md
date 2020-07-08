@@ -31,6 +31,9 @@
 * Refactors the Sylo module for maintainability
 * Bump stable rust version to 1.44.1
 
+Docker image 🐳
+`docker pull cennznet/cennznet:1.1.0-rc1`
+
 ## CENNZnet v1.0.0-rc3.1 (Stability) 🔨
 * Integrates Plug v1.0.0-rc3: 
    - Enables gas fee payment in Contracts to be implemented with different strategies
@@ -57,6 +60,7 @@
    - Introduces Async/await in transaction-graph
    - Revalidates some transactions on every block import
    - Does not allow zero Existential Deposit when using Balances
+   - Introduces `VestingCurrency` trait for Balances
    - Introduces `OnReapAccount`
    - Improves the staking module behaviour:
        + Increases the penalty for being offline
@@ -76,6 +80,7 @@
    - Fixes the notification sinks leak during the initial sync of the client
    - Adds the renounce candidacy function to elections-phragmen
    - Allows referendums to begin out of order
+   - Fixes some economic issues of the democracy module
    - Adds a comprehensive identity system
 * Adds support for multi-currency gas and fee payments
 * Awards transaction fees equally to all validators
@@ -83,6 +88,9 @@
 * Use standard types and checked methods for large integer calculations in CENNZxSpot
 * Improves the staking module code around invulnerable validators.
 * Amortises validator reward payouts
+
+Docker image 🐳
+`docker pull cennznet/cennznet:1.0.0-rc3.1`
 
 ## CENNZnet v1.0.0-rc1 (Stability) 🔨
 * Integrates Plug v1.0.0-rc1
