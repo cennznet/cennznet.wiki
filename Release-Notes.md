@@ -32,7 +32,7 @@ Docker image 🐳
 * Adds support for multi-currency gas and fee payments
 * Awards transaction fees equally to all validators
 * Adds the CENNZxSpot price query RPC
-* Use standard types and checked methods for large integer calculations in CENNZxSpot
+* Uses standard types and checked methods for large integer calculations in CENNZxSpot
 * Improves the staking module code around invulnerable validators.
 * Amortises validator reward payouts
 * Integrates Plug v1.0.0-rc3: 
