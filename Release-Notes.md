@@ -55,7 +55,7 @@ Docker image 🐳
    - Adds the subscribe_all_heads RPC
    - Waits for RPC server to clean up on shutdown
    - Makes RPC calls to be executed with configured strategy
-   - Make Utility/Recovery passthrough always pay a fee
+   - Makes Utility/Recovery passthrough always pay a fee
    - Adds fork-awareness and finalization notifications to transaction pool watchers
    - Introduces Async/await in transaction-graph
    - Revalidates some transactions on every block import
