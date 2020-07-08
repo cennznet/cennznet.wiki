@@ -1,5 +1,5 @@
 ## CENNZnet v1.1.0-rc1
-* Add support for multi-currency payment of the fees including the gas fee
+* Adds support for multi-currency payment of the fees including the gas fee
 * Scales down CPAY and CENNZ balances plus fee payments for a better user experience
 * Improves on the staking reward curve
 * Fixes authorship reward payment
