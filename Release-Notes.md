@@ -18,6 +18,8 @@
    - Fixes a couple of network syncing issues
    - Bumps doughnut-rs version
 * Bump stable rust version in build to 1.44.1
+* Scales down CPAY and CENNZ balances and fee payments for a better user experience
+ 
 
 ## CENNZnet v1.0.0-rc1 (Stability) 🔨
 
