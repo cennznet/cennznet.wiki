@@ -30,7 +30,7 @@
 ## CENNZnet v1.0.0-rc3.1 (Stability) 🔨
 * Integrates Plug v1.0.0-rc3: 
    - Enables gas fee payment in Contracts to be implemented with different strategies
-   - Improves the doughnut support
+   - Improves doughnut support:
        + Introduces plugDoughnutApi trait for PlugDoughnut
        + Adds a delegated runtime dispatch that supports doughnut
        + Adds an optional doughnut parameter to contract calls
@@ -51,14 +51,14 @@
    - Does not allow zero Existential Deposit when using Balances
    - Introduces `OnReapAccount`
    - Improves and changes the staking module behaviour
-      - Increases the penalty for being offline
-      - keep nominations after getting kicked with zero slash
-      - Introduces safe multi-era slashing for NPoS
-      - Doesn't slash Validators for being offline until 10% at once
+       + Increases the penalty for being offline
+       + keep nominations after getting kicked with zero slash
+       + Introduces safe multi-era slashing for NPoS
+       + Doesn't slash Validators for being offline until 10% at once
    - Opens one substream for each notifications protocol (finality-grandpa)
    - Improves gossip producing and handling
-      - Introduces time-based gradual gossip
-      - Integrates GossipEngine tasks into `Future` implementation affecting network-gossip and finality-grandpa
+       + Introduces time-based gradual gossip
+       + Integrates GossipEngine tasks into `Future` implementation affecting network-gossip and finality-grandpa
       - Improves handling of global gossip messages in Grandpa
    - Adds generic voting rule for backing off from the best block in Grandpa 
    - Makes BABE pass epoch data via intermediates
