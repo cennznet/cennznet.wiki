@@ -1,4 +1,13 @@
-## CENNZnet v1.1.0-rc1 
+## CENNZnet v1.1.0-rc1
+* Add support for multi-currency payment of the fees including the gas fee
+* Scales down CPAY and CENNZ balances plus fee payments for a better user experience
+* Improves on the staking reward curve
+* Fixes authorship reward payment
+* Unravels imbalance calculation in the Transaction Payment module
+* Implements CENNZnut Contract Validation
+* Adds CENNZxSpot Liquidity Check RPCs
+* Refactors CENNZxSpot for clarity and improves on doc comments
+* Refactors the Sylo module for maintainability
 * Integrates Plug v1.0.0-rc4:
    - Stabilizes the transaction pool
    - Splits the notification stream for the transaction pool and the off-chain worker. It makes the whole system faster under load.
@@ -14,21 +23,18 @@
    - Allows Grandpa noting same sets in gossips with different authorities
    - Fixes some network syncing issues
    - Bumps doughnut-rs version
-* Add support for multi-currency payment of the fees including the gas fee
-* Scales down CPAY and CENNZ balances plus fee payments for a better user experience
-* Improves on the staking reward curve
-* Fixes authorship reward payment
-* Unravels imbalance calculation in the Transaction Payment module
-* Implements CENNZnut Contract Validation
-* Adds CENNZxSpot Liquidity Check RPCs
-* Refactors CENNZxSpot for clarity and improves on doc comments
-* Refactors the Sylo module for maintainability
 * Bump stable rust version to 1.44.1
 
 Docker image 🐳
 `docker pull cennznet/cennznet:1.1.0-rc1`
 
 ## CENNZnet v1.0.0-rc3.1 (Stability) 🔨
+* Adds support for multi-currency gas and fee payments
+* Awards transaction fees equally to all validators
+* Adds the CENNZxSpot price query RPC
+* Use standard types and checked methods for large integer calculations in CENNZxSpot
+* Improves the staking module code around invulnerable validators.
+* Amortises validator reward payouts
 * Integrates Plug v1.0.0-rc3: 
    - Enables gas fee payment in Contracts to be implemented with different strategies
    - Improves doughnut support:
@@ -82,26 +88,20 @@ Docker image 🐳
    - Allows referendums to begin out of order
    - Fixes some economic issues of the democracy module
    - Adds a comprehensive identity system
-* Adds support for multi-currency gas and fee payments
-* Awards transaction fees equally to all validators
-* Adds the CENNZxSpot price query RPC
-* Use standard types and checked methods for large integer calculations in CENNZxSpot
-* Improves the staking module code around invulnerable validators.
-* Amortises validator reward payouts
 
 Docker image 🐳
 `docker pull cennznet/cennznet:1.0.0-rc3.1`
 
 ## CENNZnet v1.0.0-rc1 (Stability) 🔨
-* Integrates Plug v1.0.0-rc1
-  - Runtime doughnut permissioning
-  - Block finalization fixes
-  - Extensible transactions improve transaction life cycle hooks and provide great flexibility for extension going forward
 * New contract RPC endpoint like `ethCall` for dummy executions + gas cost estimates
 * Replaces AURA consensus with BABE consensus
 * Replaces `fees` module with `transaction-payment`
   - Enables setting tx priority via `tip`
 * Consolidation and cleanups to arithmetic types
+* Integrates Plug v1.0.0-rc1:
+  - Runtime doughnut permissioning
+  - Block finalization fixes
+  - Extensible transactions improve transaction life cycle hooks and provide great flexibility for extension going forward
 
 Docker image 🐳
 `docker pull cennznet/cennznet:1.0.0-rc1`
