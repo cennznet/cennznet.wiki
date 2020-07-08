@@ -7,14 +7,18 @@
    - Adds Dispatch Method Arguments
    - Adds deposit/withdraw events to EVM module
    - Makes EVM gasometer configurable
-   - Allows syncing to peers with finalized common blocks 
    - Fixes propagation in the network
    - Passes transaction source to validate_transaction
    - Splits PrimaryPreDigest and SecondaryPreDigest
    - Makes Treasury tip `KeepAlive`
    - Allows Grandpa noting same sets in gossips with different authorities
    - Adds support for hard forking any pending standard changes to Grandpa
-   - Fixes a couple of network syncing issues
+   - Improves network syncing
+       + Fixes some network syncing issues
+       + Allows syncing to peers with finalized common blocks 
+       + Prioritizes new blocks over old forks when syncing
+   - Adds a tipping protocol to the treasury module
+   - Makes sure AURA slot numbers are strictly increasing
    - Bumps doughnut-rs version
 * Add support for multi-currency payment of the fees including the gas fee
 * Scales down CPAY and CENNZ balances plus fee payments for a better user experience
@@ -31,43 +35,48 @@
 * Integrates Plug v1.0.0-rc3: 
    - Enables gas fee payment in Contracts to be implemented with different strategies
    - Improves doughnut support:
-       + Introduces plugDoughnutApi trait for PlugDoughnut
        + Adds a delegated runtime dispatch that supports doughnut
        + Adds an optional doughnut parameter to contract calls
+       + Ensures delegated calls are verified by doughnut
+       + Introduces plugDoughnutApi trait for PlugDoughnut
        + Fixes doughnut validation to input chain timestamp in seconds
        + Updates doughnut-rs version for codec and schnorrkel compatibility
+   - Improves Contracts:
+       + Keeps the origin of the calls who authors the original extrinsic. Important for entrusted calls.
+       + Allows Contracts to distinguish out of gas from other traps
+       + Adds ext_transfer call to Contracts
+       + Adds the Rent projection RPC to Contracts
    - Improves Attestation module
    - Adds the MultiAccounting trait to Generic Asset
    - Introduces Prometheus metric endpoint and makes many different modules report their metrics
-   - Adds ext_transfer call to Contracts
-   - Adds the Rent projection RPC to Contracts
    - Adds the subscribe_all_heads RPC
    - Waits for RPC server to clean up on shutdown
    - Makes RPC calls to be executed with configured strategy
    - Make Utility/Recovery passthrough always pay a fee
    - Adds fork-awareness and finalization notifications to transaction pool watchers
    - Introduces Async/await in transaction-graph
-   - Allows Contracts to distinguish out of gas from other traps
+   - Revalidates some transactions on every block import
    - Does not allow zero Existential Deposit when using Balances
    - Introduces `OnReapAccount`
-   - Improves and changes the staking module behaviour
+   - Improves the staking module behaviour:
        + Increases the penalty for being offline
        + keep nominations after getting kicked with zero slash
        + Introduces safe multi-era slashing for NPoS
        + Doesn't slash Validators for being offline until 10% at once
-   - Opens one substream for each notifications protocol (finality-grandpa)
-   - Improves gossip producing and handling
+   - Improves gossip producing and handling:
        + Introduces time-based gradual gossip
        + Integrates GossipEngine tasks into `Future` implementation affecting network-gossip and finality-grandpa
-      - Improves handling of global gossip messages in Grandpa
+       + Improves handling of global gossip messages in Grandpa
    - Adds generic voting rule for backing off from the best block in Grandpa 
    - Makes BABE pass epoch data via intermediates
-   - Backs off BABE block proposal
+   - Introduces BABE exponential back-off on missed blocks
    - Exposes runtime information about the extrinsic in the metadata
    - Validates block responses for Sync required data
    - Forgets peer-set manager nodes after 5mn
    - Fixes the notification sinks leak during the initial sync of the client
    - Adds the renounce candidacy function to elections-phragmen
+   - Allows referendums to begin out of order
+   - Adds a comprehensive identity system
 * Adds support for multi-currency gas and fee payments
 * Awards transaction fees equally to all validators
 * Adds the CENNZxSpot price query RPC
