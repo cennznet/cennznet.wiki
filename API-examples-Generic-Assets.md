@@ -105,17 +105,16 @@ Alice's CENNZ balance is: 999998999999997480263496919
 Alice's CENNZ balance is: 1000998999999997480263496919
 ```
 
-## On-chain Asset Registry in now available via RPC call
-
-With an API instance, call can be made as
+## Finding Available Assets
+An RPC query is provided to find the available generic assets on a CENNZnet blockchain.
+These assets have been minted/issued on the chain.
 
 ```js
-const assetRegistry = await api.rpc.genericAsset.registeredAssets();
+const registeredAssets = await api.rpc.genericAsset.registeredAssets();
 ```
 
-The assetRegistry is in the format [(#AssetId, AssetInfo)].
-Its an array/vector of tuples.. where each tuple represents assetId and AssetInfo. AssetInfo is an object with property as symbol and decimal_places.
-
+The response is a map of the available asset IDs and associated metadata.
+At the time of writing the metadata is the asset / symbol name and the number of decimal places for a balance of that asset.
 ```js
 [
  (16001, { symbol: 'CPAY', decimalPlaces: 0}),
