@@ -1,5 +1,6 @@
 ## Background
 The purpose of regenerating genesis config files is to allow newly built CENNZnet clients to connect to existing chains/networks which were started with an older version of the runtime.
+Regenerating vs. generating new is required so that the genesis block does not fork.
 
 1) **The regenerating process is not always required**
 
@@ -30,6 +31,8 @@ git checkout 1.1.0-rc1 && cargo build
 ```
 
 3) Regenerate the \<chain_name\>.raw.json file
+It takes the modified `<chain_name>.json` as input. This is important as it will ensure the original wasm blob and other settings
+are the same in the raw version.
 ```bash
 # important! use binary from the release branch
 cennznet build-spec --raw --chain=./genesis/<chain_name>.json > genesis/<chain_name>.raw.json
