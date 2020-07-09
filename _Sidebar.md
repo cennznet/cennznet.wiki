@@ -17,7 +17,8 @@
 - Developer
     - [Release Notes](Release-Notes)
     - [Repository Relationships](Repository-Relationships)
-    - [Making a New Release](Making-a-New-Release)
+    - [Making a New Release (Legacy)](Making-a-New-Release)
+    - [Regenerate genesis files](Regenerating-genesis-files-on-Release)
 - Reference
     - [Javascript API](Javascript-API-Reference)
         - [Subscriptions](Subscriptions)
