@@ -113,7 +113,7 @@ With an API instance, call can be made as
 const assetRegistry = await api.rpc.genericAsset.registeredAssets();
 ```
 
-The assetRegistry is in the format [(#AssetId, AssetInfo)]
+The assetRegistry is in the format [(#AssetId, AssetInfo)].
 Its an array/vector of tuples.. where each tuple represents assetId and AssetInfo. AssetInfo is an object with property as symbol and decimal_places.
 
 ```js
