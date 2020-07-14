@@ -48,6 +48,11 @@ To access pricing data, go to [cennznet.io][cennznet_io_toolbox], and select `ce
 * `sellPrice` - how much `buy_asset` would be obtained for a specific amount of `sell_asset`
 * `liquidityPrice` - how much liquidity would cost in terms of a specific asset and CentraPay on that asset's exchange
 * `liquidityValue` - the value of an account's liquidity holding for a specific asset exchange
+![](https://i.imgur.com/w9cZymt.png)
+
+LiquidityValue - A user can check the value of any account's liquidity using an RPC call **liquidityValue** by specifying accountId and assetId. Lets say when initial liquidity of 10,000 is added by ALICE for asset XYZ, then this RPC call will return **[liquidity volume, core value, asset value]** - [10000, 10000, 10000]
+
+LiquidityPrice - A user can check the price of an exchanges liquidity using an RPC call **liquidityPrice** by specifying assetId and liquidity to buy. This can beneficial for investor to know what combination of CORE-TRADE asset is required to invest in the liqudity pool. If initially pool of asset XYZ with core asset CPAY has 10,000 XYZ and 10,000 CPAY invested. The next investor can call this function to know for investing x amount of core asset, what would be trade asset required.. so lets say for 5000 CPAY, liquidityPrice will return **[core amount, trade asset amount]** - [5000, 5001]
 
 ## Accessing CENNZX Spot Exchange with the API
 
