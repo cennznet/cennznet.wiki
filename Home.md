@@ -32,9 +32,18 @@ Decentralized applications (DApps) built on CENNZnet can seamlessly interact wit
 # Quick Start
 
 Start a full node named `my-node` and connect it to the CENNZnet MainNet:
-```console
+```bash
+# via docker
 $ docker run cennznet/cennznet:1.1.0 \
     --chain=/cennznet/genesis/azalea.raw.json \
+    --name=my-node \
+    --telemetry-url=ws://telemetry.polkadot.io:1024
+
+# via source
+git clone https://github.com/cennznet/cennznet && git checkout 1.1.0
+cd cennznet && cargo build --release
+./target/release/cennznet \
+    --chain=./genesis/azalea.raw.json \
     --name=my-node \
     --telemetry-url=ws://telemetry.polkadot.io:1024
 ```
