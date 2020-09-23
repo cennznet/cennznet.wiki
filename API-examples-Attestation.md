@@ -23,6 +23,7 @@ console.log(`${topics}`); // gets an array of topics
 
 To query the `value` of a specific claim with `topic: "Level of Awesomeness"` issued by Bob about Alice, use:
 ```js
+// A map of (HolderId, IssuerId, AttestationTopic) => AttestationValue
 let value = await api.query.attestation
 .values([keyring.alice.address, keyring.bob.address, "Level of Awesomeness"]);
 // Hex output needs to be converted to see the string
