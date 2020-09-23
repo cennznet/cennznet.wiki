@@ -58,3 +58,23 @@ Bob thinks Alice is Very awesome.
 Bob thinks Alice is Super awesome.
 Bob thinks Alice is Mega awesome.
 ```
+
+
+## Derived query supported
+
+To query multiple claims with all the issuers and holder, use:
+```js
+// set claim
+api.tx.attestation
+        .setClaim(holdersAddress, topic1, attestationValueInHex).signAndSend(issuer1);
+// set claim
+await api.tx.attestation
+        .setClaim(holdersAddress, topic2, attestationValue2InHex).signAndSend(issuer2);
+// Get multiple claims in one query
+const claims = await api.derive.attestation.getClaims(
+        holdersAddress,
+        [issuer1Address, issuer2Address],
+        [topic1, topic2]
+      );
+console.log(`${JSON.stringify(claims)}`); // gets an array of Claim - { holder, issuer, topic, value}
+```
