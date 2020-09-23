@@ -27,16 +27,8 @@ To query the `value` of a specific claim with `topic: "Level of Awesomeness"` is
 let value = await api.query.attestation
 .values([keyring.alice.address, keyring.bob.address, "Level of Awesomeness"]);
 // Hex output needs to be converted to see the string
-console.log(`${HexToString(value.toString())}`);
+console.log(`${hexToString(value.toString())}`); // hexToString is utility function available at '@polkadot/util'
 
-function HexToString(hex) {
-  str = "";
-  for (let i = 0; i < hex.length; i+=2) {
-    const charCode = Number("0x" + hex.slice(i, i+2));
-    str += String.fromCharCode(charCode);
-  }
-  return str;
-}
 ```
 
 Bob can make a claim that Alice's "Level of Awesomeness" is "Medium" by sending an extrinsic:
