@@ -15,8 +15,9 @@ console.log(`${issuers}`); // gets an array of account ids
 
 To query all of the `topic`s of claims which have been issued by Bob about Alice, use:
 ```js
+// A map of (HolderId, IssuerId) => Vec<AttestationTopic>
 let topics = await api.query.attestation
-.issuers([keyring.alice.address, keyring.bob.address]);
+.topics([keyring.alice.address, keyring.bob.address]);
 console.log(`${topics}`); // gets an array of topics
 ```
 
