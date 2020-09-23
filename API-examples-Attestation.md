@@ -47,7 +47,7 @@ If Alice wants to closely monitor her level of awesomeness, she can subscribe to
 let unsub = await api.query.attestation
 .values([keyring.alice.address, keyring.bob.address, "Level of Awesomeness"],
 (value) => {
-  console.log(`Bob thinks Alice is ${HexToString(value.toString())} awesome.`);
+  console.log(`Bob thinks Alice is ${hexToString(value.toString())} awesome.`);
 });
 ```
 
