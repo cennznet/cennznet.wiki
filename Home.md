@@ -1,11 +1,11 @@
 [[/images/centrality.png|centrality]]
 
-CENNZnet is a blockchain based on Proof of Stake (PoS) consensus algorithm built on top of the [Plug](https://github.com/plugblockchain/plug-blockchain/) framework.
+CENNZnet is a public blockchain based on Proof of Stake (PoS) consensus built on top of the [Plug](https://github.com/plugblockchain/plug-blockchain/) framework.
 
 The PoS algorithm facilitates fairness compared to the widely used Proof of Work algorithm through a process of staking.
 
-It also allows our CENNZnet users to participate in the process of staking and get rewarded for it.
-CENNZnet implements an internal currency exchange system, fully managed by the users, to provide multiple ways of achieving financial gains.
+It also allows CENNZ holders to participate in the process of staking and get rewarded for it.
+CENNZnet implements a decentralised currency exchange (CENNZX), fully managed by users, providing spot price trades and integrated multi-currecy fee pyament.
 
 Decentralized applications (DApps) built on CENNZnet can seamlessly interact with the users of other DApps and the application services can be (1) delegated and (2) permissioned through proprietary [Doughnut](https://github.com/cennznet/doughnut-rs) protocol.
 
@@ -13,6 +13,7 @@ Decentralized applications (DApps) built on CENNZnet can seamlessly interact wit
 
 - Getting Started
     - [Installing Dependencies](Installing-Dependencies)
+    - [Accounts and Keypairs](Accounts-and-Keypairs)
     - [Running a Full Node](Running-a-Full-Node)
     - [Docker Images](https://hub.docker.com/r/cennznet/cennznet/tags)
     - [Interact with CENNZnet using the API](Interact-with-CENNZnet--using-the-API)
