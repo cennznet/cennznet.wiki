@@ -34,20 +34,20 @@ Decentralized applications (DApps) built on CENNZnet can seamlessly interact wit
 Start a full node named `my-node` and connect it to the CENNZnet MainNet:
 ```bash
 # via docker
-$ docker run cennznet/cennznet:1.1.0 \
+$ docker run cennznet/cennznet:1.1.1 \
     --chain=/cennznet/genesis/azalea.raw.json \
     --name=my-node \
-    --telemetry-url=ws://telemetry.polkadot.io:1024
+    --telemetry-url 'ws://cennznet-telemetry.centrality.me:1024 0'
 
 # via source
-git clone https://github.com/cennznet/cennznet && git checkout 1.1.0
+git clone https://github.com/cennznet/cennznet && git checkout 1.1.1
 cd cennznet && cargo build --release
 ./target/release/cennznet \
     --chain=./genesis/azalea.raw.json \
     --name=my-node \
-    --telemetry-url=ws://telemetry.polkadot.io:1024
+    --telemetry-url 'ws://cennznet-telemetry.centrality.me:1024 0'
 ```
 
-Check `my-node` is running [here](https://telemetry.polkadot.io/#list/CENNZnet%20Azalea).
+Check `my-node` is running [here](http://cennznet-telemetry.centrality.me/#/CENNZnet%20Azalea).
 
 *For more details on running a node, look at [Running a Full Node](Running-a-Full-Node).*
