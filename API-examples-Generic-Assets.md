@@ -85,7 +85,7 @@ To check Alice's CENNZ balance is straight-forward:
 
 ```js
 let cennz = (await api.query.genericAsset.stakingAssetId());
-let account = keyring.Alice.address;
+let account = keyring.alice.address;
 let balance = await api.query.genericAsset.freeBalance(cennz, account);
 ```
 
