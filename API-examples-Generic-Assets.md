@@ -1,17 +1,17 @@
 ## Transferring funds
 The most common thing to do with Generic Assets is to transfer some funds.
 The two core assets in CENNZnet are:
-* CentraPay - id `16000`
-* CENNZ - id `16001`
+* CPAY
+* CENNZ
 
-To transfer CentraPay:
+To make a CPAY transfer:
 
-```js
-let centraPay = 16000;
+```javascript
+let cpayId = (await api.tx.genericAsset.spendingAssetId());
 let receiver = keyring.charlie.address;
-let sender = keyring.Alice;
+let sender = keyring.alice;
 let amount = 123456;
-let txHash = await api.tx.genericAsset.transfer(centraPay, receiver, amount)
+let txHash = await api.tx.genericAsset.transfer(cpayId, receiver, amount)
     .signAndSend(sender);
 ```
 
@@ -84,14 +84,14 @@ You may want to know how much of a certain asset you have in your account.
 To check Alice's CENNZ balance is straight-forward:
 
 ```js
-let cennz = 16001;
+let cennz = (await api.query.genericAsset.stakingAssetId());
 let account = keyring.Alice.address;
 let balance = await api.query.genericAsset.freeBalance(cennz, account);
 ```
 
 If we want to know Alice's balance in real-time, we can use a subscription:
 
-```js
+```javascript
 let unsub = await api.query.genericAsset
 .freeBalance(cennz, account, (balance) => {
   console.log(`Alice's CENNZ balance is: ${balance}`);
@@ -117,7 +117,7 @@ The response is a map of the available asset IDs and associated metadata.
 At the time of writing the metadata is the asset / symbol name and the number of decimal places for a balance of that asset.
 ```js
 [
- (16001, { symbol: 'CPAY', decimalPlaces: 0}),
- (16000, { symbol: 'CENNZ', decimalPlaces: 0})
+ (2, { symbol: 'CPAY', decimalPlaces: 4}),
+ (1, { symbol: 'CENNZ', decimalPlaces: 4})
 ],
 ```
