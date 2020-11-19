@@ -24,6 +24,7 @@
 - Reference
     - [Javascript API](Javascript-API-Reference)
         - [Subscriptions](Subscriptions)
+    - [Developer API cheatsheet](https://github.com/cennznet/cennznet/wiki/Developer-API-Cheatsheet)
     - [Transaction Error Codes](Transaction-Error-Codes)
     - [Doughnuts](Doughnuts)
 
