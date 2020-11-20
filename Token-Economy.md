@@ -53,7 +53,7 @@ For example, a raw "wei" value of `10000` CENNZ asset should be rendered as `1.0
 ### Transferring assets
 
 Transferring assets between accounts simply requires an amount and asset ID to be specified.
-```javascript=
+```javascript
 // Create the transaction
 let tx = await api.tx.genericAsset.transfer(<asset id>, <destination address>, <amount>);
 
