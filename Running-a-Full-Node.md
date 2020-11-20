@@ -34,6 +34,12 @@ $ ./target/release/cennznet \
     --telemetry-url 'ws://cennznet-telemetry.centrality.me:1024 0'
 ```
 
+## Chain Config Files
+
+Config files for specific CENNZnet networks are available in the main repository [here](https://github.com/cennznet/cennznet/tree/develop/genesis).
+
+The `<name>.raw.json` versions should be used as they're compatible with multiple client versions, while the `<name>.json` merely serves as a human readable reference of the config, but does not maintain compatibility between client versions.
+
 ## To run a test blockchain locally
 During development, you may want to interact with a local test net to test your program before connecting to the main blockchain. Interacting with the real blockchain results in in-reversible transactions, and almost all interactions will require some amount of payment, either as a form of transaction fees, or gas payment.
 
