@@ -6,7 +6,7 @@ curl -H "Content-Type: application/json" \
      -d '{ "jsonrpc":"2.0", "method":"chain_getBlock", "params":[],"id":1 }' http://example.com:9933 | jq .result.block.header.number
 ```
 
-with the CENNZnet api:
+with the [@cennznet/api](https://www.npmjs.com/package/@cennznet/api):
 ```javascript
 let block = (await api.rpc.chain.getBlock());
 ```
