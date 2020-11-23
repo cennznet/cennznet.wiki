@@ -46,7 +46,7 @@ cd cennznet && cargo build --release
 ./target/release/cennznet \
     --chain=./genesis/azalea.raw.json \
     --name=my-node \
-    --telemetry-url 'ws://cennznet-telemetry.centrality.me:1024 0'
+    --telemetry-url 'ws://cennznet-telemetry.centrality.me:8000/submit 0'
 ```
 
 Check `my-node` is running [here](http://cennznet-telemetry.centrality.me/#/CENNZnet%20Azalea).
