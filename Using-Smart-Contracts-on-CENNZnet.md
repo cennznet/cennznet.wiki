@@ -1,4 +1,5 @@
-⚠️ smart contract functionality is still underdevelopment and is not production ready
+⚠️ smart contract functionality is still under development and is not production ready
+---
 
 A CENNZnet smart contract is some executable web assembly with an associated account on chain. It can use blockchain storage and interact with the CENNZnet runtime.
 
