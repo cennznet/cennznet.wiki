@@ -22,7 +22,7 @@ Make sure Rust is installed on your machine (see [here](Installing-Dependencies#
 Clone the repository and build the binary:
 
 ```console
-$ git clone https://github.com/cennznet/cennznet --branch 1.1.1 && cd cennznet
+$ git clone https://github.com/cennznet/cennznet --branch 1.2.0 && cd cennznet
 $ cargo build --release
 ```
 
