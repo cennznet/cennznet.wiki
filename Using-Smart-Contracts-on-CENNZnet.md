@@ -1,3 +1,5 @@
+⚠️ smart contract functionality is still underdevelopment and is not production ready
+
 A CENNZnet smart contract is some executable web assembly with an associated account on chain. It can use blockchain storage and interact with the CENNZnet runtime.
 
 In general, any network user can invoke a smart contract provided they pay a fee (AKA gas) for the computational resources used e.g. CPU, storage, network, etc.
