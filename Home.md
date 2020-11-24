@@ -28,20 +28,19 @@ Decentralized applications (DApps) built on CENNZnet can seamlessly interact wit
 - Reference
     - [Javascript API](Javascript-API-Reference)
     - [Transaction Error Codes](Transaction-Error-Codes)
-    - [Doughnuts](Doughnuts)
 
 # Quick Start
 
 Start a full node named `my-node` and connect it to the CENNZnet MainNet:
 ```bash
 # via docker
-$ docker run cennznet/cennznet:1.1.1 \
+$ docker run cennznet/cennznet:1.2.0 \
     --chain=/cennznet/genesis/azalea.raw.json \
     --name=my-node \
     --telemetry-url 'ws://cennznet-telemetry.centrality.me:1024 0'
 
 # via source
-git clone https://github.com/cennznet/cennznet && git checkout 1.1.1
+git clone https://github.com/cennznet/cennznet && git checkout release/1.2.0
 cd cennznet && cargo build --release
 ./target/release/cennznet \
     --chain=./genesis/azalea.raw.json \
