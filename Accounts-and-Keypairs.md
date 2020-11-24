@@ -15,7 +15,7 @@ An account's address is also sometimes referred to as the "Account Id".
 For more details on the base58 encoding spec. see [this guide](https://github.com/paritytech/substrate/wiki/External-Address-Format-(SS58))
 
 ## Creating an Account (browser)
-You can create an account easily at https://cennznet.io/#/accounts
+You can create an account easily at https://cennznet.io/#/accounts  
 Video guide: https://youtu.be/B_lvxt-An6g
 
 ## Creating an Account (javascript)
