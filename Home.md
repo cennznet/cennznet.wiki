@@ -19,7 +19,7 @@ Decentralized applications (DApps) built on CENNZnet can seamlessly interact wit
     - [Interact with CENNZnet using the API](Interact-with-CENNZnet--using-the-API)
     - [Interact with CENNZnet using the UI](Exploring-the-CENNZnet-UI)
 - Features
-    - [CENNZX Spot Exchange](CENNZX-Spot-Exchange)
+    - [CENNZX Exchange](CENNZX-Spot-Exchange)
     - [Sylo Runtime Modules](Sylo-Runtime-Modules)
 - Developer
     - [Release Notes](Release-Notes)
