@@ -12,7 +12,7 @@
     - [Interact with CENNZnet using the API](Interact-with-CENNZnet--using-the-API)
     - [Interact with CENNZnet using the UI](Exploring-the-CENNZnet-UI)
 - Features
-    - [CENNZX Spot Exchange](CENNZX-Spot-Exchange)
+    - [CENNZX Exchange](CENNZX-Exchange)
     - [Sylo Runtime Modules](Sylo-Runtime-Modules)
     - [Doughnut Permissioning](Doughnut-Permissioning)
     - [Smart Contracts](Using-Smart-Contracts-on-CENNZnet)
