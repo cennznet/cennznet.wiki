@@ -78,19 +78,11 @@ _Note: if the calling account should always receive the traded token, we can set
 api.tx.cennzx.buyAsset(null, assetToSell, assetToBuy, buyAmount, maximumSell);
 ```
 
-To pay transaction fees in a nominated asset through the CENNZX exchange, we can use a "transaction payment" object:
-```node
-import {generateTransactionPayment} from '@cennznet/types/runtime/transaction-payment/TransactionPayment';
-// ...
-const transactionPayment = generateTransactionPayment({tip:0, assetId:CENNZ, maxPayment});
-const unsub = await api.tx.genericAsset.transfer(CENNZ, bob.address, 10000)
-  .signAndSend(alice,  {transactionPayment}, (result) => {
-// ...etc
-```
+To pay transaction fees in a nominated asset through the CENNZX exchange, refer to [this](https://github.com/cennznet/api.js/blob/develop/docs/examples/promise/12_chose_fee_asset_to_pay_tx_fee/index.js) example
 
 ## Applications
 
-### Paying a Merchant in a Different Asset
+### Paying a Merchant in a different asset
 
 A common use case is when users need to pay merchants in an asset they don't hold. With CENNZX you can pay a merchant in one atomic transaction by specifying the merchant as the recipient in `buyAsset`.
 
