@@ -26,7 +26,13 @@ Decentralized applications (DApps) built on CENNZnet can seamlessly interact wit
     - [Repository Relationships](Repository-Relationships)
     - [Making a New Release](Making-a-New-Release)
 - Reference
-    - [Javascript API](Javascript-API-Reference)
+    - [Javascript API](https://github.com/cennznet/api.js/blob/develop/README.md)
+    - [Extrinsics](https://github.com/cennznet/api.js/blob/develop/docs/cennznet/extrinsics.md)
+    - [Storage](https://github.com/cennznet/api.js/blob/develop/docs/cennznet/storage.md)
+    - [RPC](https://github.com/cennznet/api.js/blob/develop/docs/cennznet/rpc.md)
+    - [Constants](https://github.com/cennznet/api.js/blob/develop/docs/cennznet/constants.md)
+    - [Events](https://github.com/cennznet/api.js/blob/develop/docs/cennznet/events.md)
+    - [Errors](https://github.com/cennznet/api.js/blob/develop/docs/cennznet/errors.md)
     - [Transaction Error Codes](Transaction-Error-Codes)
 
 # Quick Start
