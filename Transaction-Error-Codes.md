@@ -39,16 +39,3 @@ These error codes come from the CENNZ-X spot exchange, they will be seen during 
 | 206   | Trade cost would exceed the specified maximum |
 
 
-Doughnut Usage
----
-These error codes relate to transactions which use doughnuts
-| Code             | Description            |
-|------------------|------------------------|
-| 170   | Signature is invalid |
-| 171   | Unsupported signature version |
-| 172   | Unsupported signature format |
-| 173   | Unsupported public key format |
-| 180   | Doughnut holder must be the transaction sender |
-| 181   | Doughnut has expired |
-| 182   | Doughnut is not active yet, check 'not before' |
-| 183   | Type conversion error (Internal) |
