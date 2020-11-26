@@ -7,17 +7,20 @@ The library as a package is published [here](https://www.npmjs.com/package/@cenn
 $> npm i --save @cennznet/api
 ```
 
-Run your built node (see previous step if you haven't built a node yet). This time, we will add the arguments `--unsafe-ws-external --ws-port=9944 --rpc-cors=all` which ensures that we can access the full API. This is not recommended for validator nodes on a full distributed blockchain; but it is fine for testing.
+First, [run a local CENNZnet node](https://github.com/cennznet/cennznet/wiki/Running-a-Full-Node).  
+The `--dev` flag will start the node as a single validator on a development network, also enabling full access to the node's JSON-RPC API.  
+This is not recommended for real validator nodes; but it is fine for testing.
 
 ```sh
-docker run cennznet/cennznet:1.2.0 --chain=dev --name=alice --base-path=/tmp/alice --validator --alice --unsafe-ws-external --ws-port=9944 --rpc-cors=all
+docker run cennznet/cennznet:1.2.0 --dev --tmp
 ```
 
 If you want to know more about these parameters use:
 ```sh
 docker run cennznet/cennznet:1.2.0 --help
 ```
-Once API (@cennznet/api) is installed, it is available either in Promise version or RxJS version
+
+Once API (@cennznet/api) is installed, it is available either in Promise version or RxJS version  
 * Connect to node via [Promise](https://github.com/cennznet/api.js/blob/develop/docs/examples/promise/01_simple_connect/index.js) version of API
 * Connect to node via [RxJS](https://github.com/cennznet/api.js/blob/develop/docs/examples/rx/01_simple_connect/index.js) version of API
 
@@ -31,8 +34,10 @@ Should see output similar to:
 You are connected to chain Development using CENNZnet Node v1.2.0-...
 ```
 
-The API itself is provided by a call to the blockchain. The types specify CENNZnet specific types which are additional to the `@polkadot/api` library. In your application, you may develop new types for your runtime modules which will need to be included here.
-```node
+The `Api` object is dynamically populated with query and transaction methods once connected to a node.  
+Here `types` specify CENNZnet specific types which are additional to the `@polkadot/api` library.  
+In your application, you may develop new types for your runtime modules which will need to be included here also.  
+```javascript
 // Create the API and wait until ready
 const api = await Api.create({
   provider: address,
@@ -41,7 +46,7 @@ const api = await Api.create({
 ```
 
 The API is used to fetch a bunch of data using promises/rxjs. In the case of `Promise.all` the values are not returned until all contained promises are resolved:
-```node
+```javascript
 // Retrieve the chain & node information information via rpc calls
 const [chain, nodeName, nodeVersion] = await Promise.all([
   api.rpc.system.chain(),
