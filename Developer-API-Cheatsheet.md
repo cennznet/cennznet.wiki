@@ -92,4 +92,9 @@ console.log(`
 `);
 ```
 
+CENNZnet allows paying for transaction fees using any liquidity pool on CENNZX
+```typescript
+api.derive.fees.estimateFee({extrinsic, userFeeAssetId: cpayAssetId});
+```
+
 also see: https://polkadot.js.org/docs/api/cookbook/tx/#how-do-i-estimate-the-transaction-fees
