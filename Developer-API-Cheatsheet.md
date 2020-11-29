@@ -74,3 +74,22 @@ This metadata material will need to be updated from time to time inorder for the
 ## Query an account's balance
 
 See the [generic asset's guide](https://github.com/cennznet/cennznet/wiki/Token-Economy#displaying-and-querying-account-balances)
+
+## Estimate a transaction's fees
+
+```typescript
+// create tx with args and sender
+// query its 'paymentInfo'
+const info = await api.tx.genericAsset
+  .transfer(16000, recipientAddress, 123)
+  .paymentInfo(senderKeyPair);
+
+// log relevant info, partialFee is Balance, estimated for current
+console.log(`
+  class=${info.class.toString()},
+  weight=${info.weight.toString()},
+  partialFee=${info.partialFee.toHuman()}
+`);
+```
+
+also see: https://polkadot.js.org/docs/api/cookbook/tx/#how-do-i-estimate-the-transaction-fees
