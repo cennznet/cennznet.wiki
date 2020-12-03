@@ -17,22 +17,22 @@ CENNZX uses a constant product market maker where investors lock up some amount 
 
 The exchange rate is based on the ratio between the size of the two asset's Reserve Pool. For example, given a reserve pool of Asset _A_ and Cpay with 10,000 Asset _A_ and 1,000 Cpay, then the exchange rate will roughly be:
 
-10(Asset A) : 1(Cpay).
+`10(Asset A) : 1(Cpay)`
 
 The protocol will attempt to keep the product of two assets in the Reserve Pool constant. As the Reserve Pool of one of the two assets shrinks in size, that asset will become more valuable, and vice versa.
 
 ## Using the Exchange
 
 ### As a trader
-A user can trade via `buyAsset` and `sellAsset` extrinsics, provided the CentraPay-Asset pools exist for both the specified `asset_to_buy` and `asset_to_sell`. The cost to buy and sell assets can be checked at any time using the RPC calls `cennzx_buyPrice` and `cennzx_sellPrice`.
+A user can trade via `buyAsset` and `sellAsset` extrinsics, provided the Cpay-Asset pools exist for both the specified `asset_to_buy` and `asset_to_sell`. The cost to buy and sell assets can be checked at any time using the RPC calls `cennzx_buyPrice` and `cennzx_sellPrice`.
 
 #### Trading Fee
-A fee of 0.3% is charged for trading between a CentraPay-Asset pair or vice-a-versa. For a Cennz->CentraPay trade, 0.3% fee in Cennz is paid. For CentraPay->Cennz trade, 0.3% fee in CentraPay is paid. All fees are put back to the pool. Based on the liquidity provider's contribution to the pool, the fees are distributed among them.
+A fee of 0.3% is charged for trading between a Cpay-Asset pair or vice-a-versa. For a Cennz->Cpay trade, 0.3% fee in Cennz is paid. For Cpay->Cennz trade, 0.3% fee in Cpay is paid. All fees are put back to the pool. Based on the liquidity provider's contribution to the pool, the fees are distributed among them.
 
-_Note: When neither asset in a trade are CentraPay, the trade is made by executing two exchanges: one between the user and the exchange, and one between the two exchange pools - this results in paying fees to each exchange pool._
+_Note: When neither asset in a trade are Cpay, the trade is made by executing two exchanges: one between the user and the exchange, and one between the two exchange pools - this results in paying fees to each exchange pool._
 
 ### As a Liquidity Provider
-If an asset does not yet have an exchange, it can be created and liquidity added via `addLiquidity`. Liquidity providers are required to deposit an equivalent value of both CentraPay and the relevant asset into the exchange pool.
+If an asset does not yet have an exchange, it can be created and liquidity added via `addLiquidity`. Liquidity providers are required to deposit an equivalent value of both Cpay and the relevant asset into the exchange pool.
 
 Alternatively, if an asset does have an exchange, a user can add liquidity via `addLiquidity`, but must provide liquidity in Cpay and the relevant asset at the ratio currently in the liquidity pool. The cost to add a certain volume of liquidity can be checked at any time using the RPC call `cennzx_liquidityPrice`.
 
@@ -84,6 +84,24 @@ api.tx.cennzx.buyAsset(null, assetToSell, assetToBuy, buyAmount, maximumSell);
 ```
 
 To pay transaction fees in a nominated asset through the CENNZX exchange, refer to [this](https://github.com/cennznet/api.js/blob/develop/docs/examples/promise/12_chose_fee_asset_to_pay_tx_fee/index.js) example
+
+## Calculating Price Slippage
+
+The CENNZX buy/sell apis provide the trader protection against price slippage, if for example a large trade happens beforehand the price could shift significantly.  
+
+Dapps can provide a simple slippage protection by querying current price and calculating the % slip allowed. For a buy trade, the user will want the price to not exceed current price + %slip while for a sale trade, the user will not want the price to slip below current price - %slip.
+
+```ts
+// buy
+let currentPrice = (await api.rpc.buyPrice(assetIdToBuy, amountToBuy, assetIdToSell));
+let twoPercentSlippage = currentPrice * 1.02;
+await api.tx.cennzx.buyAsset(null, assetIdToSell, assetIdToBuy, amountToBuy, twoPercentSlippage).signAndSend(keypair);
+
+// sell
+let currentPrice = (await api.rpc.sellPrice(assetIdToSell, amountToSell, assetIdToBuy));
+let twoPercentSlippage = currentPrice * 0.98;
+await api.tx.cennzx.sellAsset(null, assetIdToSell, assetIdToBuy, amountToSell, twoPercentSlippage).signAndSend(keypair);
+```
 
 ## Applications
 
