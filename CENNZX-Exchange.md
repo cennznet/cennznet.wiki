@@ -115,6 +115,10 @@ Transaction fees can be paid in any asset, provided there's liquidity in the CEN
 
 In the "transaction payment" example provided in the section above, the ```transactionPayment``` object created contains ways to pay for the transaction fee for the ```transfer``` extrinsics call. ```assetId:CENNZ``` can be replaced with any asset ID, and the CENNZX Exchange will automatically convert it into the correct asset for fee payment.
 
+### Further Reading
+For code examples refer to the @cennznet/api test suite:   
+https://github.com/cennznet/api.js/blob/develop/packages/api/src/derives/cennzx/cennzxTrade.e2e.ts
+
 ***
 
 The CENNZX is inspired by the [Uniswap protocol][uniswap]
