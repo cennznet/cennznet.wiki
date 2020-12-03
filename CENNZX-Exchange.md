@@ -1,4 +1,9 @@
-The CENNZX enables seamless fee payment experience on CENNZnet and makes token exchange instant and easy. The CENNZX eliminates rent extraction and centralised services, while prioritising decentralisation, usability and security.
+CENNZX is a decentralised spot exchange built into the CENNZnet protocol.
+It is based on the Uniswap contract's automated market maker algorithm.
+It allows investors to create asset liquidity pools and earn fees from trades, while it allows traders
+to make simple and easy trades between assets.
+
+Because CENNZX is native to the CENNZnet protocol it is also integrated with network gas payment to provide transactors the ability to pay their fees in any liquid asset.
 
 ## Overview
 
@@ -8,11 +13,11 @@ Unlike the order book trading exchange model, where there are buy orders and sel
 As market maker (or liquidity provider) on an order book exchange, you maintain a spread between two assets and slowly accumulate profits, but this usually requires you to have a large amount of initial capital. Whereas on CENNZX, it pulls liquidity from a number of providers, automates pricing and spread and fees are split proportional to their contribution - hence a much more user-friendly and decentralised experience. The protocol does not collect any platform fees. All fees are put back to the pool and collected when a liquidity provider exits from the pool.
 
 ### Price Determination / Exchange Rate
-CENNZX uses a constant product market maker where investors lock up some amount of two assets, forming the assets' "Reserve Pool" for that exchange. In CENNZnet the two assets are always CentraPay and one other asset.
+CENNZX uses a constant product market maker where investors lock up some amount of two assets, forming the assets' "Reserve Pool" for that exchange. In CENNZnet the two assets are always Cpay and one other asset.
 
-The exchange rate is based on the ratio between the size of the two asset's Reserve Pool. For example, given a reserve pool of Asset A and CentraPay with 10,000 Asset A and 1,000 CentraPay, then the exchange rate will roughly be:
+The exchange rate is based on the ratio between the size of the two asset's Reserve Pool. For example, given a reserve pool of Asset _A_ and Cpay with 10,000 Asset _A_ and 1,000 Cpay, then the exchange rate will roughly be:
 
-10(Asset A):1(CentraPay).
+10(Asset A) : 1(Cpay).
 
 The protocol will attempt to keep the product of two assets in the Reserve Pool constant. As the Reserve Pool of one of the two assets shrinks in size, that asset will become more valuable, and vice versa.
 
@@ -29,9 +34,9 @@ _Note: When neither asset in a trade are CentraPay, the trade is made by executi
 ### As a Liquidity Provider
 If an asset does not yet have an exchange, it can be created and liquidity added via `addLiquidity`. Liquidity providers are required to deposit an equivalent value of both CentraPay and the relevant asset into the exchange pool.
 
-Alternatively, if an asset does have an exchange, a user can add liquidity via `addLiquidity`, but must provide liquidity in CentraPay and the relevant asset at the ratio currently in the liquidity pool. The cost to add a certain volume of liquidity can be checked at any time using the RPC call `cennzx_liquidityPrice`.
+Alternatively, if an asset does have an exchange, a user can add liquidity via `addLiquidity`, but must provide liquidity in Cpay and the relevant asset at the ratio currently in the liquidity pool. The cost to add a certain volume of liquidity can be checked at any time using the RPC call `cennzx_liquidityPrice`.
 
-At any time a liquidity provider may withdraw their liquidity via `removeLiquidity`. The liquidity provider will receive CentraPay and the relevant asset as a proportion of the total pool holdings equivalent to the proportion of liquidity withdrawn versus the total pool liquidity. The holdings of a liquidity provider can be checked at any time using the RPC call `cennzx_liquidityValue`.
+At any time a liquidity provider may withdraw their liquidity via `removeLiquidity`. The liquidity provider will receive Cpay and the relevant asset as a proportion of the total pool holdings equivalent to the proportion of liquidity withdrawn versus the total pool liquidity. The holdings of a liquidity provider can be checked at any time using the RPC call `cennzx_liquidityValue`.
 
 ## Accessing CENNZX Exchange with the UI
 
@@ -46,7 +51,7 @@ To trade or provide liquidity on the exchange, go to [cennznet.io][cennznet_io_e
 To access pricing data, go to [cennznet.io][cennznet_io_toolbox], and select `cennzx` from the drop-down menu. There will be options to query:
 * `buyPrice` - how much `sell_asset` is required to obtain a specific amount of `buy_asset`
 * `sellPrice` - how much `buy_asset` would be obtained for a specific amount of `sell_asset`
-* `liquidityPrice` - how much liquidity would cost in terms of a specific asset and CentraPay on that asset's exchange
+* `liquidityPrice` - how much liquidity would cost in terms of a specific asset and Cpay on that asset's exchange
 * `liquidityValue` - the value of an account's liquidity holding for a specific asset exchange
 ![](https://i.imgur.com/w9cZymt.png)
 
@@ -99,3 +104,4 @@ The CENNZX is inspired by the [Uniswap protocol][uniswap]
 [cennznet_io_extrinsics]: https://cennznet.io/#/extrinsics
 [cennznet_io_toolbox]: https://cennznet.io/#/toolbox
 [uniswap]: https://uniswap.org/whitepaper.pdf
+
