@@ -35,6 +35,7 @@ Decentralized applications (DApps) built on CENNZnet can seamlessly interact wit
     - [Errors](https://github.com/cennznet/api.js/blob/develop/docs/cennznet/errors.md)
     - [Transaction Error Codes](Transaction-Error-Codes)
     - [Developer API cheatsheet](https://github.com/cennznet/cennznet/wiki/Developer-API-Cheatsheet)
+    - [Block Explorer API](https://github.com/cennznet/CENNZnet-explorer-API)
 
 # Quick Start
 
