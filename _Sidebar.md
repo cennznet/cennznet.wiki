@@ -31,6 +31,7 @@
     - [Errors](https://github.com/cennznet/api.js/blob/develop/docs/cennznet/errors.md)
     - [Developer API cheatsheet](https://github.com/cennznet/cennznet/wiki/Developer-API-Cheatsheet)
     - [Transaction Error Codes](Transaction-Error-Codes)
+    - [Block Explorer API](https://github.com/cennznet/CENNZnet-explorer-API)
 
 - Examples and Demo app
     - [Demo app](https://github.com/cennznet/cennznet/wiki/Example-demo-app)
