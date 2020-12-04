@@ -103,7 +103,7 @@ let twoPercentSlippage = currentPrice * 0.98;
 await api.tx.cennzx.sellAsset(null, assetIdToSell, assetIdToBuy, amountToSell, twoPercentSlippage).signAndSend(keypair);
 ```
 
-### Checking for available liquidity
+## Checking for available liquidity
 
 To check if an asset has available liquidity in CENNZX check the balance of its liquidity pool.  
 Recall liquidity pools are always between an asset and Cpay.  
