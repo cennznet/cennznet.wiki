@@ -150,3 +150,14 @@ const commission = 20000000;
 
 await api.tx.staking.validate({ commission }).signAndSend(controllerKeypair);
 ```
+
+## Nikau 🌴 TestNet
+Join the testnet and try it out!
+```bash
+docker -p 9944:9944 run --rm cennznet/cennznet:1.2.0 \
+           --chain=/cennznet/genesis/nikau.raw.json \
+           --ws-external \
+           --rpc-cors=all \
+           --name=<MY_NODE> \
+           --telemetry-url 'ws://cennznet-telemetry.centrality.me:8000/submit 0'
+```
