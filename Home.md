@@ -5,7 +5,7 @@ CENNZnet is a public blockchain based on Proof of Stake (PoS) consensus built on
 The PoS algorithm facilitates fairness compared to the widely used Proof of Work algorithm through a process of staking.
 
 It also allows CENNZ holders to participate in the process of staking and get rewarded for it.
-CENNZnet implements a decentralised currency exchange (CENNZX), fully managed by users, providing spot price trades and integrated multi-currecy fee payment.
+CENNZnet implements a decentralised currency exchange (CENNZX), fully managed by users, providing spot price trades and integrated multi-currency fee payment.
 
 Decentralized applications (DApps) built on CENNZnet can seamlessly interact with the users of other DApps.
 
@@ -60,3 +60,13 @@ cd cennznet && cargo build --release
 Check `my-node` is running [here](http://cennznet-telemetry.centrality.me/#/CENNZnet%20Azalea).
 
 *For more details on running a node, look at [Running a Full Node](Running-a-Full-Node).*
+
+## Unfrastructure Links
+Centrality hosted CENNZnet full nodes and ecosystem services
+```
+Block explorer API: https://service.eks.centralityapp.com/cennznet-explorer-api/api/
+Nikau full nodes:   wss://nikau.centrality.me/public/ws
+Mainnet full nodes: wss://cennznet.unfrastructure.io/public/ws
+CENNZnet UI:        https://cennznet.io/
+Block Explorer:     https://uncoverexplorer.com/
+```
