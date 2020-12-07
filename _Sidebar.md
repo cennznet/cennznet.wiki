@@ -5,7 +5,8 @@
 - [Home](Home)
 - Getting Started
     - [Installing Dependencies](Installing-Dependencies)
-    - [Running a Full Node](Running-a-Full-Node)
+    - [Run a Full Node](Running-a-Full-Node)
+    - [Run a Validator Node](Validator-Guide)
     - [Accounts and Keypairs](Accounts-and-Keypairs)
     - [Token Economy](Token-Economy)
     - [Docker Images](https://hub.docker.com/r/cennznet/cennznet/tags)
