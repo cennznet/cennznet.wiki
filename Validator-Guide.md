@@ -1,0 +1,152 @@
+CENNZnet validator nodes are responsible for authoring new blocks and voting in the finalization protocol.  
+
+Requirements for validators are simply:
+- minimum CENNZ tokens at stake
+- high uptime while elected
+
+This guide documents the important concepts and processes involved in running a CENNZnet validator node.  
+
+Key Links:
+- [CENNZnet node telemetry](http://cennznet-telemetry.centrality.me/#/CENNZnet%20Azalea)
+- [CENNZnet UI](https://cennznet.io)
+- [Docker Images](https://hub.docker.com/r/cennznet/cennznet/tags?page=1&ordering=last_updated)
+- [DB snapshots](coming soon)
+- [Polkadot Validator Guide](https://wiki.polkadot.network/docs/en/maintain-guides-secure-validator)
+
+## Staking Overview
+#### Roles
+CENNZnet staking uses a process called nominated proof of stake (NPoS)
+allowing any CENNZ token holder to contribute to network security by taking a role of either:
+1) **validator**: stakes CENNZ and maintains a validator node *or*
+2) **nominator**: stakes CENNZ and votes on the best valdiator nodes.  
+
+Nominators choose nodes they trust and place some of their own stake alongside the validators, in doing so they are able to earn a proportional reward should the validator do well and equally their own funds are at proportional risk of slash should the validator fail.  
+
+#### Elections
+Validators are active in periods called *Era*, which last ~24 hours.  
+There are a finite number of slots that validators compete for.  
+Nodes with the largest total CENNZ at stake are elected for active validator duty, the number of active validators is configurable by governance and as of the CENNZnet launch is `12`.  
+
+#### Rewards
+The CENNZnet protocol rewards stakers (nominators & validators) at the end of every era. The payout is split evenly between all validators and is calculated based on the total network transaction fees (Cpay) processed that era multipled by an inflation modifier.  
+A % of the network fees are paid to the network treasury to fund future protocol development.  
+
+Worked era payout example:
+```python
+# 3% era inflation
+inflation = 1.03
+total_transaction fees = 1200000
+total_payout = total_transaction_fees * inflation
+
+# 20% to treasury
+treasury_payout = 0.2 * total_payout
+
+# 80% to stakers / 12 validators
+per_validator_payout = (total_payout * 0.8) / 12
+
+# per validator payout
+commission = 0.05;
+validator_commission_payout = per_staker_payout * commission
+validator_stake_payout = validator_own_stake / validator_total_stake * (per_staker_payout * (1 - commission))
+# nominator payouts
+nominator_payout = nominator_own_stake / validator_total_stake * (per_staker_payout * (1 - commission))
+```
+It is planned that the inflation parameter will adjust dynamically based on recent trends in network usage to ensure Cpay does not over (nor under) inflate in order to maintain price stability.
+
+#### Slashing
+The primary slashable protocol offences for validators are;
+- Failing to broadcast a block in an allocated timeslot (5 second blocktime)
+- Equivocating by double voting in the finality protocol or creating multiple blocks in the same slot
+- Failing to submit a liveliness proof (signed heartbeat) in the expected timeframe
+
+Slashes are bydefault deffered allowing time for potential cancellation in the case of client, protocol errors, or dispute by governance.  
+
+
+---
+
+## Validator Keys/Accounts 🔑
+CENNZnet validators closely follow the polkadot model using stash, controller, and session keys.  
+
+**Stash** account
+    This account holds the CENNZ which are at stake. It is not used other than the initial locking of funds and delegating to a *controller* account.
+
+**Controller** account
+This account acts as a proxy on behlaf of the stash, to signal desire to validate, or withdraw from validator duties, or configure validator payment preferences, etc.
+It does not need any CENNZ, only enough Cpay to pay for transaction fees.  
+
+**Session** keys
+These are hot keypairs used by a validating node to sign consensus protocol messages e.g. new blocks and finalization votes. Their are 4 distinct validator protocols on CENNZnet which each require a session key.  
+*Note*: session keys serve a cryptographic purpose only and do not require any funds nor should they be treated as regular network accounts.
+
+
+## Start Validating
+The process to start validating is outlined as follows:
+
+### 1) Place funds at stake
+The **stash** account makes a transaction to lock its CENNZ, delegate a controller account, and set an account to receive staking reward payouts
+```typescript
+await api.tx.staking.bond(
+  controllerAddress,
+  amountToStake,
+  paymentAddress, // could be any account, including controller or stash
+).signAndSend(stashKeypair);
+```
+
+### 2) Start a validator node
+
+The following command will start a node as a validator on the CENNZnet Mainnet (Azalea).  
+It will not create blocks or participate in consensus until its session keys are claimed on chain by a controller account.  
+
+```bash
+docker run -p 9944:9944 -p 9933:9933 \
+  cennznet/cennznet:1.2.0 \
+  --chain=/cennznet/genesis/azalea.raw.json \
+  --validator \
+  --name=<MY_NODE_NAME> \
+  --telemetry-url 'ws://cennznet-telemetry.centrality.me:8000/submit 0' \
+  # The following are a security risk, they should be constrained to use on localhost only
+  # shown here for demo purposes to allow setting session keys
+  --unsafe-rpc-external \
+  --unsafe-ws-external \
+  --rpc-methods=Unsafe \
+  --rpc-cors=all
+```
+Some bootnodes are included in the genesis/chain config, to supply additional bootnodes use: `--bootnodes=<multiaddress>`
+
+### 3) Claim session keys
+
+The **controller** should make a transaction to claim some session keys on behalf of the stash.  
+This signals to the rest of the network that consensus messages signed by the claimed **session** keys represent the **stash** account. 
+This step essentially links a running validator node with a stash account.
+
+It is recommended to query the node to generate new session keys and then claim them on chain e.g:
+```typescript
+// Ask node to generate some new session keys
+// >>>> Ensure api is connected to the local validator node <<<<
+const generatedSessionKeys = await api.rpc.author.rotateKeys();
+
+// claim the session keys!
+await api.tx.session.setKeys(
+  generatedSessionKeys,
+  // nb: 2nd arg is unused bytes for future extensions
+  new Uint8Array(),
+).signAndSend(controllerKeypair);
+```
+*note*: session keys may be rotated using this process at anytime.  
+
+
+### 4) **controller** signals intent to validate
+⚠️ before starting this action ensure a validator node has synchronised and has it's session keys configured. Failure to do so could mean the validator is elected and unresponsive to its duties leading to slashes.  
+
+Lastly, the **controller** sends a transaction to join the validator candidate pool where it may be elected for validator duties in the next era (24 hour period) provided it has enough stake versus other candidates.  
+
+At this point the validtor node should set a commission rate which is a fixed % of Cpay rewards which should always be paid to validator, the remaning % is split between nominators
+
+```typescript
+// Commission is expressed as parts-per-billion
+// 
+// i.e. 20,000,000 == 0.02%
+const commission = 20000000;
+
+await api.tx.staking.validate({ commission }).signAndSend(controllerKeypair);
+```
