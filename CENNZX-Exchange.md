@@ -109,10 +109,10 @@ To check if an asset has available liquidity in CENNZX check the balance of its 
 Recall liquidity pools are always between an asset and Cpay.  
 
 ```ts
-// Query listed CENNZnet assets
+// Query listed CENNZnet assets and check if liquidity is available
 let liquidAssets = (await api.rpc.genericAsset.registeredAssets())
-  .map(assetInfo => assetInfo[0].toNumber())
-  .filter(async (assetId) => (await api.derive.cennzx.poolAssetBalance(assetId)).toNumber() > 0);
+  .map(assetInfo => assetInfo[0])
+  .filter(async (assetId) => await api.derive.cennzx.poolAssetBalance(assetId) > 0);
 ```
 
 ## Applications
