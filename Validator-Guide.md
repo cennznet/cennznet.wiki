@@ -3,6 +3,7 @@ CENNZnet validator nodes are responsible for authoring new blocks and voting in 
 Requirements for validators are simply:
 - minimum CENNZ tokens at stake
 - high uptime while elected
+- [recommended hardware])(https://wiki.polkadot.network/docs/en/maintain-guides-how-to-validate-polkadot#standard-hardware)
 
 This guide documents the important concepts and processes involved in running a CENNZnet validator node.  
 
