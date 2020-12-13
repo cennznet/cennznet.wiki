@@ -79,8 +79,17 @@ It does not need any CENNZ, only enough Cpay to pay for transaction fees.
 These are hot keypairs used by a validating node to sign consensus protocol messages e.g. new blocks and finalization votes. Their are 4 distinct validator protocols on CENNZnet which each require a session key.  
 *Note*: session keys serve a cryptographic purpose only and do not require any funds nor should they be treated as regular network accounts.
 
+### Stash vs. Controller?
+The stash + controller design is to encourage security best practices.  
+It allows a low risk account (controller) to act on behalf of a high risk account (stash) to perform day-to-day staking transactions.  
+This avoids unnecessary use of the stash keypair which could risk large amounts of funds, should the keypair be exposed.  
+
+![stash-controller-relationship](https://wiki.polkadot.network/docs/assets/NPoS/staking-keys_stash_controller.png)
+
+---
 
 ## Start Validating
+
 The process to start validating is outlined as follows:
 
 ### 1) Place funds at stake
@@ -95,8 +104,8 @@ await api.tx.staking.bond(
 
 ### 2) Start a validator node
 
-The following command will start a node as a validator on the CENNZnet Mainnet (Azalea).  
-It will not create blocks or participate in consensus until its session keys are claimed on chain by a controller account.  
+The following command will start a node as a validator and join the CENNZnet Mainnet (Azalea).  
+It will **not** create blocks or participate in consensus until its session keys are claimed on chain by a controller account.  
 
 ```bash
 docker run -p 9944:9944 -p 9933:9933 \
@@ -162,3 +171,8 @@ docker -p 9944:9944 run --rm cennznet/cennznet:1.2.0 \
            --name=<MY_NODE> \
            --telemetry-url 'ws://cennznet-telemetry.centrality.me:8000/submit 0'
 ```
+
+### Appendix: Staking Ledger Storage
+
+![staking-txs](../images/staking/staking-txs.png)
+_staking ledger changes throughout the validator staking process. The controller signs some messages, however data is always linked against the stash_
