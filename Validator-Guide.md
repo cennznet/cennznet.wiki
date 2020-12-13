@@ -60,8 +60,13 @@ The primary slashable protocol offences for validators are;
 - Equivocating by double voting in the finality protocol or creating multiple blocks in the same slot
 - Failing to submit a liveliness proof (signed heartbeat) in the expected timeframe
 
+🚨 running redundant validator nodes with the same session keys is likely to cause **equivocation** slashes  
+care must be taken to ensure a node is truly offline before starting a replacement.  
+
 Slashes are bydefault deffered allowing time for potential cancellation in the case of client, protocol errors, or dispute by governance.  
 
+for details see: https://wiki.polkadot.network/docs/en/learn-staking#slashing  
+original [polkadot slashing research](https://research.web3.foundation/en/latest/polkadot/slashing/amounts.html)  
 
 ---
 
