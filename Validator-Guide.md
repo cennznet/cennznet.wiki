@@ -160,7 +160,7 @@ At this point the validtor node should set a commission rate which is a fixed % 
 ```typescript
 // Commission is expressed as parts-per-billion
 // 
-// i.e. 20,000,000 == 0.02%
+// i.e. 20,000,000 == 2%
 const commission = 20000000;
 
 await api.tx.staking.validate({ commission }).signAndSend(controllerKeypair);
