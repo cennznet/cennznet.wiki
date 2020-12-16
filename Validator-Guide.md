@@ -77,7 +77,7 @@ CENNZnet validators closely follow the polkadot model using stash, controller, a
     This account holds the CENNZ which are at stake. It is not used other than the initial locking of funds and delegating to a *controller* account.
 
 **Controller** account
-This account acts as a proxy on behlaf of the stash, to signal desire to validate, or withdraw from validator duties, or configure validator payment preferences, etc.
+This account acts as a proxy on behalf of the stash, to signal desire to validate, or withdraw from validator duties, or configure validator payment preferences, etc.
 It does not need any CENNZ, only enough Cpay to pay for transaction fees.  
 
 **Session** keys
