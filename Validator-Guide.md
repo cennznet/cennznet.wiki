@@ -55,10 +55,11 @@ nominator_payout = nominator_own_stake / validator_total_stake * (per_staker_pay
 It is planned that the inflation parameter will adjust dynamically based on recent trends in network usage to ensure Cpay does not over (nor under) inflate in order to maintain price stability.
 
 #### Slashing
-The primary slashable protocol offences for validators are;
-- Failing to broadcast a block in an allocated timeslot (5 second blocktime)
-- Equivocating by double voting in the finality protocol or creating multiple blocks in the same slot
-- Failing to submit a liveliness proof (signed heartbeat) in the expected timeframe
+The primary slashable protocol offenses for validators are:  
+- **Level 1**: isolated unresponsiveness, i.e. being offline for an entire epoch. No slashing, only chilling.  
+- **Level 2**: concurrent unresponsiveness or isolated equivocation. Slashes a very small amount of the stake and chills.  
+- **Level 3**: misconducts unlikely to be accidental, but which do not harm the network's security to any large extent. Examples include concurrent equivocation or isolated cases of unjustified voting in GRANDPA. Slashes a moderately small amount of the stake and chills.  
+- **Level 4**: misconduct that poses a serious security or monetary risk to the system, or mass collusion. Slashes all or most of the stake behind the validator and chills.  
 
 🚨 running redundant validator nodes with the same session keys is likely to cause **equivocation** slashes  
 care must be taken to ensure a node is truly offline before starting a replacement.  
@@ -155,7 +156,7 @@ await api.tx.session.setKeys(
 
 Lastly, the **controller** sends a transaction to join the validator candidate pool where it may be elected for validator duties in the next era (24 hour period) provided it has enough stake versus other candidates.  
 
-At this point the validtor node should set a commission rate which is a fixed % of Cpay rewards which should always be paid to validator, the remaning % is split between nominators
+At this point the validator node should set a commission rate which is a fixed % of Cpay rewards which should always be paid to validator, the remaining % is split between nominators
 
 ```typescript
 // Commission is expressed as parts-per-billion
