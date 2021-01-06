@@ -7,6 +7,7 @@
     - [Installing Dependencies](Installing-Dependencies)
     - [Run a Full Node](Running-a-Full-Node)
     - [Run a Validator Node](Validator-Guide)
+    - [Nominator Staking Guide](Nominator-Staking-Guide)
     - [Accounts and Keypairs](Accounts-and-Keypairs)
     - [Token Economy](Token-Economy)
     - [Docker Images](https://hub.docker.com/r/cennznet/cennznet/tags)
