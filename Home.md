@@ -16,6 +16,7 @@ Decentralized applications (DApps) built on CENNZnet can seamlessly interact wit
     - [Accounts and Keypairs](Accounts-and-Keypairs)
     - [Run a Full Node](Running-a-Full-Node)
     - [Run a Validator Node](Validator-Guide)
+    - [Nominator Staking Guide](Nominator-Staking-Guide)
     - [Docker Images](https://hub.docker.com/r/cennznet/cennznet/tags)
     - [Interact with CENNZnet using the API](Interact-with-CENNZnet--using-the-API)
     - [Interact with CENNZnet using the UI](Exploring-the-CENNZnet-UI)
