@@ -43,7 +43,7 @@ await api.tx.staking.withdrawUnbonded().signAndSend(controllerKeypair);
 ```
 
 Lastly, it is possible to cancel the unlocking operation of some funds and instead place them back at stake by issuing a `rebond` transaction e.g:
-```
+```ts
 await api.tx.staking.rebond(rebondAmount).signAndSend(controllerKeypair);
 ```
 
