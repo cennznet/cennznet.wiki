@@ -10,8 +10,8 @@ Nominating is a simple two step process:
 ## Nominating
 Before nominating, the user should generate two keypairs, a stash and a controller.  
 The stash holds funds to stake, while the controller is used to manage the stash's preferences.  
-This separation allows the staked keypair to be kept secure and used less frequently.  
-Note: The controller could also be delegated to a 3rd party DApp account which manages the stash for the user.  
+This separation allows the stash keypair to be kept secure and used less frequently.  
+Note: The controller could also be delegated to a 3rd party DApp account which manages the stash on behalf of the user.  
 
 Once tokens are staked they are locked and will be unusable for other network tasks e.g. transfers, fee payment, etc.
 
