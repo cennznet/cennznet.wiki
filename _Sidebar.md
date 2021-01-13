@@ -34,7 +34,7 @@
     - [Developer API cheatsheet](https://github.com/cennznet/cennznet/wiki/Developer-API-Cheatsheet)
     - [Transaction Error Codes](Transaction-Error-Codes)
     - [Block Explorer API](https://github.com/cennznet/CENNZnet-explorer-API)
-
+    - [Staking API](https://github.com/cennznet/cennznet/wiki/Staking-API)
 - Examples and Demo app
     - [Demo app](https://github.com/cennznet/cennznet/wiki/Example-demo-app)
     - [Generic Assets](API-examples-Generic-Assets)
