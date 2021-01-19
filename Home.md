@@ -1,4 +1,4 @@
-[[/images/centrality.png|centrality]]
+[[/images/banner.png|CENNZnet]]
 
 CENNZnet is a public blockchain based on Proof of Stake (PoS) consensus built on top of the [Plug](https://github.com/plugblockchain/plug-blockchain/) framework.
 

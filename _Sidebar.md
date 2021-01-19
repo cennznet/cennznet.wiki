@@ -1,4 +1,4 @@
-[[/images/logo.png|centrality]]
+[[/images/cogs.png|centrality]]
 
 # CENNZnet
 
