@@ -1,5 +1,6 @@
 [[/images/banner.png|CENNZnet]]
 
+## Intro
 CENNZnet is a public blockchain based on Proof of Stake (PoS) consensus built on top of the [Plug](https://github.com/plugblockchain/plug-blockchain/) framework.
 
 The PoS algorithm facilitates fairness compared to the widely used Proof of Work algorithm through a process of staking.
@@ -9,7 +10,21 @@ CENNZnet implements a decentralised currency exchange (CENNZX), fully managed by
 
 Decentralized applications (DApps) built on CENNZnet can seamlessly interact with the users of other DApps.
 
-# Resources
+## Community
+
+Join our official CENNZnet Discord server 🤗
+
+* Get CENNZnet technical support 🛠
+* Meet startups and DApp developers 👯‍♂️
+* Learn more about CENNZnet and blockchain 🙌
+* Get updates on CENNZnet bounties and grants 💰
+* Hear about the latest hackathons, meetups and more 👩‍💻
+
+Join the Discord server by clicking on the badge below!
+
+[![Support Server](https://img.shields.io/discord/801219591636254770.svg?label=Discord&logo=Discord&colorB=7289da&style=for-the-badge)](https://discord.gg/AnB3tRtkJ4)
+
+## Resources
 
 - Getting Started
     - [Installing Dependencies](Installing-Dependencies)
@@ -39,7 +54,7 @@ Decentralized applications (DApps) built on CENNZnet can seamlessly interact wit
     - [Developer API cheatsheet](https://github.com/cennznet/cennznet/wiki/Developer-API-Cheatsheet)
     - [Block Explorer API](https://github.com/cennznet/CENNZnet-explorer-API)
 
-# Quick Start
+## Quick Start
 
 Start a full node named `my-node` and connect it to the CENNZnet MainNet:
 ```bash
