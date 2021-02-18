@@ -65,7 +65,7 @@ $ docker run cennznet/cennznet:1.2.2 \
     --telemetry-url 'ws://cennznet-telemetry.centrality.me:1024 0'
 
 # via source
-git clone https://github.com/cennznet/cennznet && git checkout release/1.2.2
+git clone https://github.com/cennznet/cennznet && git checkout release/1.3.0
 cd cennznet && cargo build --release
 ./target/release/cennznet \
     --chain=./genesis/azalea.raw.json \
