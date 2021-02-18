@@ -115,7 +115,7 @@ It will **not** create blocks or participate in consensus until its session keys
 
 ```bash
 docker run -p 9944:9944 -p 9933:9933 \
-  cennznet/cennznet:1.2.0 \
+  cennznet/cennznet:1.3.0 \
   --chain=/cennznet/genesis/azalea.raw.json \
   --validator \
   --name=<MY_NODE_NAME> \
@@ -170,7 +170,7 @@ await api.tx.staking.validate({ commission }).signAndSend(controllerKeypair);
 ## Nikau 🌴 TestNet
 Join the testnet and try it out!
 ```bash
-docker -p 9944:9944 run --rm cennznet/cennznet:1.2.2 \
+docker -p 9944:9944 run --rm cennznet/cennznet:1.3.0 \
            --chain=/cennznet/genesis/nikau.raw.json \
            --ws-external \
            --rpc-cors=all \
