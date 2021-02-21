@@ -78,7 +78,7 @@ nominator_payout = (nominator_own_stake / validator_total_stake) * (per_validato
 
 It is planned that inflation will be adjusted dynamically based on recent trends in network usage to ensure CPAY does not over (nor under) inflate in order to maintain a constant price stability / purchasing power.  
 
-#### Slashing
+### Slashing
 The primary slashable protocol offenses for validators are:  
 - **Level 1**: isolated unresponsiveness, i.e. being offline for an entire epoch. No slashing, only chilling.  
 - **Level 2**: concurrent unresponsiveness or isolated equivocation. Slashes a very small amount of the stake and chills.  
