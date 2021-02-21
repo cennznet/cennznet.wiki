@@ -15,7 +15,7 @@ Key Links:
 - [Polkadot Validator Guide](https://wiki.polkadot.network/docs/en/maintain-guides-secure-validator)
 
 ## Staking Overview
-#### Roles
+### Roles
 CENNZnet staking uses a process called nominated proof of stake (NPoS)
 allowing any CENNZ token holder to contribute to network security by taking a role of either:
 1) **validator**: stakes CENNZ and maintains a validator node *or*
@@ -23,39 +23,43 @@ allowing any CENNZ token holder to contribute to network security by taking a ro
 
 Nominators choose nodes they trust and place some of their own stake alongside the validators, in doing so they are able to earn a proportional reward should the validator do well and equally their own funds are at proportional risk of slash should the validator fail.  
 
-#### Elections
-Validators are active in periods called *Era*, which last ~24 hours.  
+### Elections
+Validators are active in periods called *era*, which last ~24 hours.  
 There are a finite number of slots that validators compete for.  
 Nodes with the largest total CENNZ at stake are elected for active validator duty, the number of active validators is configurable by governance and as of the CENNZnet launch is `12`.  
 
-#### Rewards
-The CENNZnet protocol rewards stakers (nominators & validators) at the end of every era. 
-There is a pointing system in place that would incentivise validators to not miss their opportunity of authoring a block when its their turn. 
-The payout of the era is split in proportion to those authorship points. 
-In our system, authoring a non-uncle block is rewarded by 20 points. 
-In addition to that, if the block is referencing valid uncle blocks, the author would get 2 points for each of them that has not been referenced before. 
-Finally, only 1 point goes to the author of a referenced uncle block. The following depicted scenario is an example of how the reward points work.
+### Rewards
+The CENNZnet protocol rewards stakers (nominators & validators) at the end of every era.  
+The total reward is derived from the sum of network transaction fees and an additional inflation mechanism.
 
+Transaction fees of an era are accumulated and distributed at the end of an era at reward calculation time.    
+A percentage of the accumulated fees goes to the network treasury to fund future protocol development.  
+This is known as the _development take_, it is configurable by governance and currently set at 20%.  
+
+Lastly, an inflation policy determines the base amount of CPAY to issue each era, irrespective of transaction volume.  
+This ensures some reward will always exist for stakers i.e for periods with low transaction volume.  
+Initially this is also important to bootstrap the supply of CPAY within the CENNZnet economy.  
+Governance will configure the CPAY inflation rate by majority vote which targets a fixed % of inflation annually (or fiscal period).  
+
+#### Reward Distribution  
+A point system is used to incentivize validators to author blocks when it's their turn (determined via BABE Vrf).  
+The reward payout of an era is split in proportion to a validator's accumulated "authorship" points.  
+
+In this system, authoring a primary block is rewarded by 20 points.  
+In addition, if the block references valid uncle blocks, the author gets 2 points for each which has not been referenced before.  
+Finally, only 1 point goes to the author for referencing a previously known uncle block.  
+
+The following diagram shows an example of the authorship points process
 ![authorship-rewards](./images/staking/authorship-rewards.png)
 
-Then at the time of calculating rewards, the accumulated authorship points for a validator divided by the total earned points in that era determines the reward share of that validator and their nominators.
-
-CENNZnet rewards come from 2 sources: the transaction fees and the inflation of the economy.
-The transaction fees during an era are first kept in a pot until when the rewards are being calculated. 
-Then a percentage of the accumulated fees goes to the network treasury to fund future protocol development. 
-We call this the "development take". Currently, the "development take" is set on 20%.
-The inflation of CPAY economy is another source of rewards for the stakers. 
-There is an annual, or more accurately saying a fiscal period, rate configured by governance which rules how many new CPAY tokens should be minted in every era. 
-This is currently set as 1% annually.
-
-Worked era payout example:
-```python
-inflation = 8 # % annual inflation
-total_issued_cpay = 16000000 # at the beginning of the fiscal year
+#### Reward Calculation (worked example)
+```python3
+inflation_rate = 8 / 100 # % annual inflation
+cpay_supply = 16_000_000 # at the beginning of the fiscal year
 # Supposing that the duration of an era is 24h and a fiscal year is 365 days
-minted_cpay_per_era = (total_issued_cpay * inflation / 100) / 365
+minted_cpay_per_era = (cpay_supply * inflation_rate) / 365
 
-transaction_fees = 2000 # an example of the fees accumulated for the era in CPAYs
+transaction_fees = 2_000 # an example of the fees accumulated for the era in CPAYs
 # 20% to treasury
 treasury_payout = 0.2 * transaction_fees
 
@@ -71,7 +75,8 @@ validator_stake_payout = (validator_own_stake / validator_total_stake) * (per_va
 # nominator payouts
 nominator_payout = (nominator_own_stake / validator_total_stake) * (per_validator_payout - validator_commission_payout)
 ```
-It is planned that the inflation parameter will adjust dynamically based on recent trends in network usage to ensure Cpay does not over (nor under) inflate in order to maintain price stability.
+
+It is planned that inflation will be adjusted dynamically based on recent trends in network usage to ensure CPAY does not over (nor under) inflate in order to maintain a constant price stability / purchasing power.  
 
 #### Slashing
 The primary slashable protocol offenses for validators are:  
