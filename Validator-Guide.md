@@ -19,7 +19,7 @@ Key Links:
 CENNZnet staking uses a process called nominated proof of stake (NPoS)
 allowing any CENNZ token holder to contribute to network security by taking a role of either:
 1) **validator**: stakes CENNZ and maintains a validator node *or*
-2) **nominator**: stakes CENNZ and votes on the best valdiator nodes.  
+2) **nominator**: stakes CENNZ and votes on the best validator nodes.  
 
 Nominators choose nodes they trust and place some of their own stake alongside the validators, in doing so they are able to earn a proportional reward should the validator do well and equally their own funds are at proportional risk of slash should the validator fail.  
 
@@ -29,28 +29,47 @@ There are a finite number of slots that validators compete for.
 Nodes with the largest total CENNZ at stake are elected for active validator duty, the number of active validators is configurable by governance and as of the CENNZnet launch is `12`.  
 
 #### Rewards
-The CENNZnet protocol rewards stakers (nominators & validators) at the end of every era. The payout is split evenly between all validators and is calculated based on the total network transaction fees (Cpay) processed that era multipled by an inflation modifier.  
-A % of the network fees are paid to the network treasury to fund future protocol development.  
+The CENNZnet protocol rewards stakers (nominators & validators) at the end of every era. 
+There is a pointing system in place that would incentivise validators to not miss their opportunity of authoring a block when its their turn. 
+The payout of the era is split in proportion to those authorship points. 
+In our system, authoring a non-uncle block is rewarded by 20 points. 
+In addition to that, if the block is referencing valid uncle blocks, the author would get 2 points for each of them that has not been referenced before. 
+Finally, only 1 point goes to the author of a referenced uncle block. The following depicted scenario is an example of how the reward points work.
+
+![authorship-rewards](./images/staking/authorship-rewards.png)
+
+Then at the time of calculating rewards, the accumulated authorship points for a validator divided by the total earned points in that era determines the reward share of that validator and their nominators.
+
+CENNZnet rewards come from 2 sources: the transaction fees and the inflation of the economy.
+The transaction fees during an era are first kept in a pot until when the rewards are being calculated. 
+Then a percentage of the accumulated fees goes to the network treasury to fund future protocol development. 
+We call this the "development take". Currently, the "development take" is set on 20%.
+The inflation of CPAY economy is another source of rewards for the stakers. 
+There is an annual, or more accurately saying a fiscal period, rate configured by governance which rules how many new CPAY tokens should be minted in every era. 
+This is currently set as 1% annually.
 
 Worked era payout example:
 ```python
-# 3% era inflation
-inflation = 1.03
-total_transaction fees = 1200000
-total_payout = total_transaction_fees * inflation
+inflation = 8 # % annual inflation
+total_issued_cpay = 16000000 # at the beginning of the fiscal year
+# Supposing that the duration of an era is 24h and a fiscal year is 365 days
+minted_cpay_per_era = (total_issued_cpay * inflation / 100) / 365
 
+transaction_fees = 2000 # an example of the fees accumulated for the era in CPAYs
 # 20% to treasury
-treasury_payout = 0.2 * total_payout
+treasury_payout = 0.2 * transaction_fees
 
-# 80% to stakers / 12 validators
-per_validator_payout = (total_payout * 0.8) / 12
+# new minted CPAYs plus 80% of the fees go to stakers
+stakers_payout = 0.8 * transaction_fees + minted_cpay_per_era
 
-# per validator payout
-commission = 0.05;
-validator_commission_payout = per_staker_payout * commission
-validator_stake_payout = validator_own_stake / validator_total_stake * (per_staker_payout * (1 - commission))
+# For the sake of simplicity, let's suppose we have had 12 validators and all of them got equal chances to author 
+# the blocks and they all used it. In that case the rewards would be split equally 
+per_validator_payout = stakers_payout / 12
+commission = 5 # an assumed nominal commission for a validator in percents
+validator_commission_payout = per_validator_payout * commission / 100
+validator_stake_payout = (validator_own_stake / validator_total_stake) * (per_validator_payout - validator_commission_payout)
 # nominator payouts
-nominator_payout = nominator_own_stake / validator_total_stake * (per_staker_payout * (1 - commission))
+nominator_payout = (nominator_own_stake / validator_total_stake) * (per_validator_payout - validator_commission_payout)
 ```
 It is planned that the inflation parameter will adjust dynamically based on recent trends in network usage to ensure Cpay does not over (nor under) inflate in order to maintain price stability.
 
