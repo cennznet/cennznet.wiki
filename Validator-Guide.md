@@ -46,8 +46,8 @@ A point system is used to incentivize validators to author blocks when it's thei
 The reward payout of an era is split in proportion to a validator's accumulated "authorship" points.  
 
 In this system, authoring a primary block is rewarded by 20 points.  
-In addition, if the block references valid uncle blocks, the author gets 2 points for each which has not been referenced before.  
-Finally, only 1 point goes to the author for referencing a previously known uncle block.  
+In addition, if the block references valid uncle blocks, the author also gets 2 points for each which has not been referenced before.  
+Finally, 1 point goes to the author of a referenced uncle block.  
 
 The following diagram shows an example of the authorship points process
 ![authorship-rewards](./images/staking/authorship-rewards.png)
