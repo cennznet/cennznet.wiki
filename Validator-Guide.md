@@ -3,7 +3,10 @@ CENNZnet validator nodes are responsible for authoring new blocks and voting in 
 Requirements for validators are simply:
 - minimum CENNZ tokens at stake
 - high uptime while elected
-- [recommended hardware specs.](https://wiki.polkadot.network/docs/en/maintain-guides-how-to-validate-polkadot#standard-hardware)
+
+Minimum hardware spec
+- 250G storage
+- 8G RAM
 
 This guide documents the important concepts and processes involved in running a CENNZnet validator node.  
 
@@ -205,4 +208,4 @@ docker -p 9944:9944 run --rm cennznet/cennznet:1.3.0 \
 ### Appendix: Staking Ledger Storage
 
 ![staking-txs](./images/staking/staking-txs.png)
-_staking ledger changes throughout the validator staking process. The controller signs some messages, however data is always linked against the stash_
+_staking ledger changes throughout the validator staking process. The controller signs some messages, however data is always linked against the stash_* 
