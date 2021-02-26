@@ -85,4 +85,7 @@ Nikau full nodes:   wss://nikau.centrality.me/public/ws
 Mainnet full nodes: wss://cennznet.unfrastructure.io/public/ws
 CENNZnet UI:        https://cennznet.io/
 Block Explorer:     https://uncoverexplorer.com/
+DB snapshots:
+- https://s3-ap-southeast-1.amazonaws.com/cennznet-snapshots.centralityapp.com/azalea/1.2.2/validator/index.html
+- https://s3-ap-southeast-1.amazonaws.com/cennznet-snapshots.centralityapp.com/azalea/1.2.2/fullnode/index.html
 ```
