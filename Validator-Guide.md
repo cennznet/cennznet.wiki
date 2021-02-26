@@ -14,7 +14,7 @@ Key Links:
 - [CENNZnet node telemetry](http://cennznet-telemetry.centrality.me/#/CENNZnet%20Azalea)
 - [CENNZnet UI](https://cennznet.io)
 - [Docker Images](https://hub.docker.com/r/cennznet/cennznet/tags?page=1&ordering=last_updated)
-- [MainNet DB snapshots](https://s3-ap-southeast-1.amazonaws.com/cennznet-snapshots.centralityapp.com/azalea/1.2.0/index.html)
+- [MainNet DB snapshots](https://s3-ap-southeast-1.amazonaws.com/cennznet-snapshots.centralityapp.com/azalea/1.2.2/validator/index.html)
 - [Polkadot Validator Guide](https://wiki.polkadot.network/docs/en/maintain-guides-secure-validator)
 
 ## Staking Overview
