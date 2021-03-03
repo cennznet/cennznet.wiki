@@ -58,9 +58,9 @@ The following diagram shows an example of the authorship points process
 #### Reward Calculation (worked example)
 ```python3
 inflation_rate = 8 / 100 # % annual inflation
-cpay_supply = 16_000_000 # at the beginning of the fiscal year
+cennz_supply = 1_200_000_000 # at the beginning of the fiscal year
 # Supposing that the duration of an era is 24h and a fiscal year is 365 days
-minted_cpay_per_era = (cpay_supply * inflation_rate) / 365
+minted_cpay_per_era = (cennz_supply * inflation_rate) / 365
 
 transaction_fees = 2_000 # an example of the fees accumulated for the era in CPAYs
 # 20% to treasury
@@ -72,8 +72,8 @@ stakers_payout = 0.8 * transaction_fees + minted_cpay_per_era
 # For the sake of simplicity, let's suppose we have had 12 validators and all of them got equal chances to author 
 # the blocks and they all used it. In that case the rewards would be split equally 
 per_validator_payout = stakers_payout / 12
-commission = 5 # an assumed nominal commission for a validator in percents
-validator_commission_payout = per_validator_payout * commission / 100
+commission_rate = 5 / 100 # 5% commission for this validator
+validator_commission_payout = per_validator_payout * commission_rate
 validator_stake_payout = (validator_own_stake / validator_total_stake) * (per_validator_payout - validator_commission_payout)
 # nominator payouts
 nominator_payout = (nominator_own_stake / validator_total_stake) * (per_validator_payout - validator_commission_payout)
