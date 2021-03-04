@@ -147,8 +147,9 @@ docker run -p 9944:9944 -p 9933:9933 \
   --validator \
   --name=<MY_NODE_NAME> \
   --telemetry-url 'ws://cennznet-telemetry.centrality.me:8000/submit 0' \
-  # The following are a security risk, they should be constrained to use on localhost only
-  # shown here for demo purposes to allow setting session keys
+  # The following allows for setting session key. They expose a security risk
+  # The RPC methods should be constrained to use on localhost only
+  # Protect your PRC port with network security rules and the firewall
   --unsafe-rpc-external \
   --unsafe-ws-external \
   --rpc-methods=Unsafe \
@@ -197,12 +198,17 @@ await api.tx.staking.validate({ commission }).signAndSend(controllerKeypair);
 ## Nikau 🌴 TestNet
 Join the testnet and try it out!
 ```bash
-docker run -p 9944:9944 --rm cennznet/cennznet:1.3.1 \
-           --chain=/cennznet/genesis/nikau.raw.json \
-           --ws-external \
-           --rpc-cors=all \
-           --name=<MY_NODE> \
-           --telemetry-url 'ws://cennznet-telemetry.centrality.me:8000/submit 0'
+docker run -p 9944:9944 -p 9933:9933 \
+  cennznet/cennznet:1.3.1 \
+  --chain=/cennznet/genesis/nikau.raw.json \
+  --validator \
+  --name=<MY_NODE> \
+  --telemetry-url 'ws://cennznet-telemetry.centrality.me:8000/submit 0' \
+  # The following allows for setting session key. They expose a security risk
+  # The RPC methods should be constrained to use on localhost only
+  # Protect your PRC port with network security rules and the firewall
+  --rpc-methods=Unsafe \
+  --rpc-cors=all
 ```
 
 ### Appendix: Staking Ledger Storage
