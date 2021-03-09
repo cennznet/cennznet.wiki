@@ -33,9 +33,9 @@ cryptoWaitReady().then(() => {
   let keypair = keyring.createFromUri(MNEMONIC);
 
   // display the address as base58
-  console.log(keyring.encodeAddress(myKeypair.pair.publicKey));
+  console.log(keyring.encodeAddress(keypair.publicKey));
   // or equivalent, `42` is the default network address prefix used on CENNZnet
-  console.log(keyring.encodeAddress(myKeypair.pair.publicKey, 42));
+  console.log(keyring.encodeAddress(keypair.publicKey, 42));
 });
 ```
 
