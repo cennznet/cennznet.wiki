@@ -2,7 +2,7 @@
 
 CENNZnet supports ed25519 and sr25519 keypair formats.
 
-CENNZnet addresses are rendered to users as a modified base58 encoding of the public key and will start with the prefix `5`.
+CENNZnet addresses are rendered to users as a modified base58(SS58) encoding of the public key and will start with the prefix `5`.
 
 ```bash
 # Example CENNZnet addresses
