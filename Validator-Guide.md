@@ -141,18 +141,16 @@ The following command will start a node as a validator and join the CENNZnet Mai
 It will **not** create blocks or participate in consensus until its session keys are claimed on chain by a controller account.  
 
 ```bash
-docker run -p 9944:9944 -p 9933:9933 \
+# Warning: The following command allows for setting session key. This exposes a security risk.
+# The RPC methods should be constrained to use on localhost only
+# Protect your PRC port with network security rules and the firewall
+docker run -p 9944:9944 -it \
   cennznet/cennznet:1.3.1 \
   --chain=/cennznet/genesis/azalea.raw.json \
   --validator \
-  --name=<MY_NODE_NAME> \
+  --name=<MY_NODE> \
   --telemetry-url 'ws://cennznet-telemetry.centrality.me:8000/submit 0' \
-  # The following allows for setting session key. They expose a security risk
-  # The RPC methods should be constrained to use on localhost only
-  # Protect your PRC port with network security rules and the firewall
-  --unsafe-rpc-external \
-  --unsafe-ws-external \
-  --rpc-methods=Unsafe \
+  --rpc-methods=Unsafe --ws-external \
   --rpc-cors=all
 ```
 Some bootnodes are included in the genesis/chain config, to supply additional bootnodes use: `--bootnodes=<multiaddress>`
@@ -198,16 +196,16 @@ await api.tx.staking.validate({ commission }).signAndSend(controllerKeypair);
 ## Nikau 🌴 TestNet
 Join the testnet and try it out!
 ```bash
-docker run -p 9944:9944 -p 9933:9933 \
+# Warning: The following command allows for setting session key. This exposes a security risk.
+# The RPC methods should be constrained to use on localhost only
+# Protect your PRC port with network security rules and the firewall
+docker run -p 9944:9944 -it \
   cennznet/cennznet:1.3.1 \
   --chain=/cennznet/genesis/nikau.raw.json \
   --validator \
   --name=<MY_NODE> \
   --telemetry-url 'ws://cennznet-telemetry.centrality.me:8000/submit 0' \
-  # The following allows for setting session key. They expose a security risk
-  # The RPC methods should be constrained to use on localhost only
-  # Protect your PRC port with network security rules and the firewall
-  --rpc-methods=Unsafe \
+  --rpc-methods=Unsafe --ws-external \
   --rpc-cors=all
 ```
 
