@@ -179,6 +179,10 @@ await api.tx.session.setKeys(
 
 ### 4) **controller** signals intent to validate
 ⚠️ before starting this action ensure a validator node has synchronised and has it's session keys configured. Failure to do so could mean the validator is elected and unresponsive to its duties leading to slashes.  
+The node finishes synchronising when the best block number is the same or close to the target block number. The best and target block numbers can be found in the console output from the node, for example:
+```bash
+INFO ⚙️  Syncing 21.2 bps, target=#1140132 (1 peers), best: #532405 (0xfad8…07ea), finalized #531968 (0x1a24…d249), ⬇ 7.3kiB/s ⬆ 60 B/s   
+```
 
 Lastly, the **controller** sends a transaction to join the validator candidate pool where it may be elected for validator duties in the next era (24 hour period) provided it has enough stake versus other candidates.  
 
