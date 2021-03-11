@@ -141,9 +141,8 @@ The following command will start a node as a validator and join the CENNZnet Mai
 It will **not** create blocks or participate in consensus until its session keys are claimed on chain by a controller account.  
 
 There are two ways to start a node:
-* Start a fresh node: this is faster to start, but you may need to wait a couple days for it to finish synchronisation, depending on the network conditions.
-
-* Start a node from a snapshot: this requires downloading a snapshot which is currently around 50G. Once you have downloaded the snapshot, you can start a node that’s already synchronised.
+1. Start a fresh node: this is faster to start, but you may need to wait a couple days for it to finish synchronisation, depending on the network conditions.
+2. Start a node from a snapshot: this requires downloading a snapshot which is currently around 50G. Once you have downloaded the snapshot, you can start a node that’s already synchronised.
 
 #### Starting a fresh node
 ```bash
@@ -164,9 +163,7 @@ Some bootnodes are included in the genesis/chain config, to supply additional bo
 
 #### Starting a node from a snapshot
 1. Download the latest archive of validator nodes from [here](https://s3-ap-southeast-1.amazonaws.com/cennznet-snapshots.centralityapp.com/azalea/1.2.2/validator/index.html)
-
 2. Unzip the archive
-
 3. Replace the </path/to/dir/containing/the/unzipped/archive> in the following command with the path to where you’ve unzipped the archive, and run the command
 
 
