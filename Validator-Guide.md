@@ -155,6 +155,23 @@ docker run -p 9944:9944 -it \
 ```
 Some bootnodes are included in the genesis/chain config, to supply additional bootnodes use: `--bootnodes=<multiaddress>`
 
+
+**Note**: The above command starts a fresh node, and it may take days for it to complete synchronisation.
+
+To save time from syncing, run a node using one of our archives of validator nodes from [here](https://s3-ap-southeast-1.amazonaws.com/cennznet-snapshots.centralityapp.com/azalea/1.2.2/validator/index.html).
+
+Download and unzip the latest full node archive, then run the following command
+
+```bash
+docker run -p 9944:9944 -it -v </path/to/dir/containing/the/unzipped/archive>:/mnt/cennznet \
+ cennznet/cennznet:1.3.1 --validator \
+ --chain=/cennznet/genesis/azalea.raw.json \
+ --base-path /mnt/cennznet --unsafe-ws-external \
+ --unsafe-rpc-external --rpc-cors all \
+ --telemetry-url 'ws://cennznet-telemetry.centrality.me:8000/submit 0' \
+ --name <MY_NODE>
+```
+
 ### 3) Claim session keys
 
 The **controller** should make a transaction to claim some session keys on behalf of the stash.  
