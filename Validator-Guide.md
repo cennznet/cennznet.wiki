@@ -145,6 +145,8 @@ There are two ways to start a node:
 2. Start a node from a snapshot: this requires downloading a snapshot which is currently around 50G. Once you have downloaded the snapshot, you can start a node that’s already synchronised.
 
 #### Starting a fresh node
+
+Replace <MY_NODE> with a name you like and run the command.
 ```bash
 # Warning: The following command allows for setting session key. This exposes a security risk.
 # The RPC methods should be constrained to use on localhost only
@@ -162,9 +164,11 @@ Some bootnodes are included in the genesis/chain config, to supply additional bo
 
 
 #### Starting a node from a snapshot
+
 1. Download the latest archive of validator nodes from [here](https://s3-ap-southeast-1.amazonaws.com/cennznet-snapshots.centralityapp.com/azalea/1.2.2/validator/index.html)
 2. Unzip the archive
-3. Replace the </path/to/dir/containing/the/unzipped/archive> in the following command with the path to where you’ve unzipped the archive, and run the command
+3. Replace the </path/to/dir/containing/the/unzipped/archive> in the following command with the path to where you’ve unzipped the archive, and <MY_NODE> with a name you like
+4. Run the command
 
 
 ```bash
