@@ -1,1 +1,1 @@
-## moved https://wiki.cennz.net
+## moved to https://wiki.cennz.net
